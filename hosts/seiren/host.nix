@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{...}: {
   # fs, hardware and user are compulsory per host; every other setting here
   # is a host-specific tweak on an aspect's defaults.
   imports = [
@@ -11,8 +11,8 @@
 
   nixify.aspect.programs.ghostty.font = "jetbrains";
 
-  # Ladybird's font fallback lists name these families.
-  fonts.packages = [pkgs.dejavu_fonts pkgs.liberation_ttf];
+  # No NixOS default font set (on by default with niri); aspects add the fonts.
+  fonts.enableDefaultPackages = false;
 
   hardware.nvidia = {
     prime.intelBusId = "PCI:0:2:0";

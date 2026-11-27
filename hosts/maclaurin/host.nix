@@ -37,6 +37,9 @@
     }
   ];
 
+  # No NixOS default font set (on by default with niri); aspects add the fonts.
+  fonts.enableDefaultPackages = false;
+
   time.timeZone = "Asia/Kathmandu";
 
   # The release of the first install; leave it alone.
