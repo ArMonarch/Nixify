@@ -99,8 +99,10 @@ layout {
     proportion 0.9
   }
 
-  // default width of the new windows.
-  default-column-width { proportion 0.5; }
+  // Default width of new tiled windows. Set here rather than in a match-all
+  // window-rule: window-rule sizes also apply to the dialogs niri floats on
+  // its own, which would open them 80% wide.
+  default-column-width { proportion 0.8; }
 
   focus-ring {
     // Uncomment this line to disable the focus ring.
@@ -153,11 +155,8 @@ animations { }
 // Find more information on the wiki:
 // https://yalter.github.io/niri/Configuration:-Window-Rules
 
-// make every window take 0.8 space on start. Must stay the first rule:
-// later rules override it per app.
-window-rule {
-  default-column-width { proportion 0.8; }
-}
+// Later rules override earlier ones, property by property: per-app tiled
+// widths come first, floating rules last so their sizes win.
 
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
@@ -167,27 +166,6 @@ window-rule {
   // You can get away with just app-id="wezterm" if you want.
   match app-id=r#"^org\.wezfurlong\.wezterm$"#
   default-column-width {}
-}
-
-// Open the Firefox picture-in-picture player as floating by default.
-window-rule {
-  // This app-id regular expression will work for both:
-  // - host Firefox (app-id is "firefox")
-  // - Flatpak Firefox (app-id is "org.mozilla.firefox")
-  match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-  open-floating true
-}
-
-// Always open any Lily-engine app (app-id "com.lily.<app>") as floating.
-window-rule {
-  match app-id=r#"^com\.lily\."#
-  open-floating true
-}
-
-// Always open any lyleen-engine app (app-id "com.lily.<app>") as floating.
-window-rule {
-  match app-id=r#"^com\.lyleen\."#
-  open-floating true
 }
 
 // make all firefox take 0.9 space on start
@@ -220,15 +198,58 @@ window-rule {
   default-column-width { proportion 0.3; }
 }
 
-// Open the qBittorrent torrent/file selector dialogs as floating with a fixed
-// height. Their title is the torrent name, so match every qBittorrent window
-// except the main one, whose title is "qBittorrent v<version>".
+// ---------------------------------------------------------------------------
+// Floating
+//
+// niri already floats windows that have a parent (dialogs) or a fixed size,
+// at the size they ask for. These rules cover the rest. Floating windows open
+// centered at 0.5 x 0.4 of the output (960x432 on 1080p).
+// ---------------------------------------------------------------------------
+
+// Engine apps (app-id "com.lily.<app>" or "com.lyleen.<app>").
+window-rule {
+  match app-id=r#"^com\.lily\."#
+  match app-id=r#"^com\.lyleen\."#
+
+  open-floating true
+  default-column-width { proportion 0.5; }
+  default-window-height { proportion 0.4; }
+}
+
+// File pickers. The portal one has no parent, so niri would tile it; the
+// in-app ones already float but inherit the 0.9 browser width above.
+window-rule {
+  match app-id=r#"^xdg-desktop-portal-gtk$"#
+  match title=r#"^(Open File|Open Files|Save File|Save As|File Upload|Select Folder|Select File|Choose Files?|Enter name of file to save to)"#
+
+  open-floating true
+  default-column-width { proportion 0.5; }
+  default-window-height { proportion 0.4; }
+}
+
+// qBittorrent's add-torrent and file selector windows open without a parent
+// from magnet links. Their title is the torrent name, so match every
+// qBittorrent window except the main one, titled "qBittorrent v<version>".
 window-rule {
   match app-id=r#"^org\.qbittorrent\.qBittorrent$"#
   exclude title=r#"^qBittorrent v"#
 
   open-floating true
-  default-window-height { fixed 640; }
+  default-column-width { proportion 0.5; }
+  default-window-height { proportion 0.4; }
+}
+
+// Picture-in-picture players (Firefox, Chrome). A fixed 16:9 size instead
+// of 0.5 x 0.4, so the video isn't letterboxed, parked bottom-right.
+window-rule {
+  // "firefox$" also covers Flatpak Firefox ("org.mozilla.firefox").
+  match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+  match app-id=r#"^google-chrome$"# title="^Picture in picture$"
+
+  open-floating true
+  default-column-width { fixed 480; }
+  default-window-height { fixed 270; }
+  default-floating-position x=32 y=32 relative-to="bottom-right"
 }
 
 // disable draw border with background

@@ -5,28 +5,30 @@
   pkgs,
   ...
 }: {
+  # zed is the editor everywhere; --wait blocks until the buffer closes
+  environment.variables = {EDITOR = "zeditor --wait";};
+
   # user setup
   users.mutableUsers = true;
   users.users.${username} = {
     name = username;
-    extraGroups = ["networkmanager" "wheel"];
+    extraGroups = ["wheel"];
     initialPassword = "initial";
     isNormalUser = true;
     home = "/home/${username}";
     shell = pkgs.fish;
 
-    packages = with pkgs;
+    packages =
       [
-        gh
-        wl-clipboard
-        lazygit
-        nyaa
-        qbittorrent
-        vlc
-        thunderbird
-        libreoffice-qt-fresh
+        pkgs.lazygit
+        pkgs.rose-pine-cursor
+        pkgs.scrcpy
+        pkgs.nyaa
+        pkgs.qbittorrent
+        pkgs.vlc
       ]
       ++ [
+        inputs'.nixvim.packages.nixvim
         inputs'.claude-code.packages.claude-code
       ];
   };
@@ -37,7 +39,9 @@
     clobberFiles = true;
     directory = config.users.users.${username}.home;
     imports = [
-      ./config_files.nix
+      # same identity as seiren
+      ../../seiren/user/git.nix
+      ./kde.nix
     ];
   };
 }

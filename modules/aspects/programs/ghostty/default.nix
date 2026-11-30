@@ -127,8 +127,27 @@ in {
             "ctrl+shift+c=copy_to_clipboard"
             "ctrl+shift+v=paste_from_clipboard"
 
+            # macOS-style Super (Cmd) shortcuts, after mitchellh/nixos-config.
+            # niri owns Super+Q, K, W, Minus, Equal, [ and ], plus Super+Shift+C
+            # and V, so quit, clear_screen, font size, close_surface, split
+            # navigation and the shift clipboard variants are not bound here.
+            # Ctrl+L clears in the shell.
             "super+c=copy_to_clipboard"
             "super+v=paste_from_clipboard"
+
+            "super+zero=reset_font_size"
+
+            "super+shift+comma=reload_config"
+
+            "super+n=new_window"
+            "super+shift+w=close_window"
+
+            "super+t=new_tab"
+            "super+shift+left_bracket=previous_tab"
+            "super+shift+right_bracket=next_tab"
+
+            "super+d=new_split:right"
+            "super+shift+d=new_split:down"
           ];
         }
 

@@ -31,15 +31,15 @@ Aspects are self-contained, composable configuration modules. Each aspect config
 | boot-loader | `grub`, `grub/efi`, `systemd-boot` |
 | console | `fonts`, `theme` |
 | cpu | `intel` |
-| desktopManager | `gnome`, `plasma` |
-| displayManager | `gdm`, `sddm`, `greetd/tuigreet-niri` |
+| desktopManager | `gnome`, `plasma`, `plasma/karousel` |
+| displayManager | `gdm`, `sddm`, `plasma-login-manager`, `greetd/tuigreet-niri` |
 | gpu | `intel`, `intel-nvidia`, `nvidia`, `vmware` |
 | input | `mac-shortcuts` |
 | kernel | `latest`, `zen` |
 | localization | default |
 | nix | `settings` |
 | nixpkgs | default |
-| programs | `common`, `discord/*`, `firefox`, `ghostty`, `obs-studio`, `rmpc` |
+| programs | `common`, `discord/*`, `firefox`, `ghostty`, `obs-studio`, `renderdoc`, `rmpc` |
 | security | default, `firewall` |
 | services | `bluetooth`, `dbus`, `mpd`, `openssh`, `pipewire`, `power`, `printing`, `pulseaudio` |
 | shell | `fish` |
