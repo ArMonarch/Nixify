@@ -226,34 +226,84 @@ in {
     # defines the default key bindings for the zed editor
     {
       nixify.aspect.programs.zed.keymap = [
-        # Leader groups follow the nvim config in ../NixVim. Anything vim.json
-        # already binds the same way is left to the base keymap.
+        # Every chord below is spelled the way the nvim config in ../NixVim
+        # spells it, mapped to the nearest zed action. Chords nvim binds to
+        # something zed has no equivalent for are left out rather than guessed.
+        # Anything vim.json already binds the same way (`[b`/`]b`, `[d`/`]d`,
+        # `gd`, `gD`, `gy`, `gI`, `K`) is left to the base keymap.
         {
           context = "vim_mode == normal";
           bindings = {
-            # tab hopping, pinned so upstream changes cannot move it
+            # Leader with no timeout. zed drops a pending chord after a fixed
+            # 1s once its prefix has a binding of its own, and vim.json binds
+            # a bare `space` to WrappingRight; the which-key popup went with
+            # it. Unbound, a leader chord waits for its next key, as in nvim.
+            "space" = null;
+
+            # buffers; vim.json puts WindowTop/WindowBottom here
             "shift-h" = "pane::ActivatePreviousItem";
             "shift-l" = "pane::ActivateNextItem";
+            "space b d" = "pane::CloseActiveItem";
+            "space b o" = "pane::CloseOtherItems";
+            "space b a" = "pane::CloseAllItems";
 
-            # zed's own pickers; `DeploySearch` is the project-wide grep
+            # references. A user `g r` outranks vim.json's `g r n`/`g r r`/
+            # `g r i`/`g r a`, so it fires without waiting, and those four go
+            # away in normal mode, as nvim deletes them too.
+            "g r" = "editor::FindAllReferences";
+
+            # hunks, gitsigns' `]h`/`[h`; vim.json's `]c`/`[c` stay too
+            "] h" = "editor::GoToHunk";
+            "[ h" = "editor::GoToPreviousHunk";
+
+            # Diagnostics by severity. `]e`/`[e` are line moves in vim.json;
+            # nvim spends them on errors, and `alt-j`/`alt-k` move lines here.
+            "] e" = ["editor::GoToDiagnostic" {severity = "error";}];
+            "[ e" = ["editor::GoToPreviousDiagnostic" {severity = "error";}];
+            "] w" = ["editor::GoToDiagnostic" {severity = "warning";}];
+            "[ w" = ["editor::GoToPreviousDiagnostic" {severity = "warning";}];
+
+            # files; zed's file finder lists recently opened files first, the
+            # closest it has to a recent-files picker
             "space space" = "file_finder::Toggle";
             "space f f" = "file_finder::Toggle";
-
-            # grep, on both the nvim spellings
-            "space /" = "pane::DeploySearch";
-            "space f g" = "pane::DeploySearch";
-
+            "space f g" = "file_finder::Toggle";
+            "space f r" = "file_finder::Toggle";
             "space f b" = "tab_switcher::Toggle";
-            "space f r" = "projects::OpenRecent";
-            "space f s" = "outline::Toggle";
-            "space f w" = "project_symbols::Toggle";
-            "space f d" = "diagnostics::Deploy";
-            "space f c" = "command_palette::Toggle";
+            "space f p" = "projects::OpenRecent";
+            "space f o" = "editor::ToggleFold";
 
-            # code, the leader spellings; `g r n`/`g r a` still work
+            # explorer
+            "space e" = "project_panel::ToggleFocus";
+            "space E" = "project_panel::ToggleFocus";
+            "space f e" = "project_panel::ToggleFocus";
+
+            # search; `DeploySearch` is the project-wide grep, seeded with the
+            # word under the cursor
+            "space /" = "pane::DeploySearch";
+            "space s g" = "pane::DeploySearch";
+            "space s w" = "pane::DeploySearch";
+            "space s R" = ["pane::DeploySearch" {replace_enabled = true;}];
+            "space s b" = "buffer_search::Deploy";
+            "space s f" = "file_finder::Toggle";
+            "space s s" = "outline::Toggle";
+            "space s S" = "project_symbols::Toggle";
+            "space s c" = "command_palette::Toggle";
+            "space s d" = "diagnostics::Deploy";
+            "space s D" = "diagnostics::DeployCurrentFile";
+            "space s k" = "zed::OpenKeymap";
+
+            # diagnostics, trouble's spellings
+            "space x x" = "diagnostics::Deploy";
+            "space x X" = "diagnostics::DeployCurrentFile";
+
+            # code. `space c d` is nvim's line diagnostics float; zed's hover
+            # shows the diagnostic under the cursor along with the docs.
             "space c r" = "editor::Rename";
             "space c a" = "editor::ToggleCodeActions";
             "space c d" = "editor::Hover";
+            "space c f" = "editor::Format";
+            "space c s" = "outline_panel::ToggleFocus";
 
             # git
             "space g g" = [
@@ -265,16 +315,30 @@ in {
             ];
             "space g b" = "branches::OpenRecent";
             "space g s" = "git_panel::ToggleFocus";
+            "space g D" = "git::Diff";
+            "space g h s" = "git::ToggleStaged";
+            "space g h r" = "git::Restore";
+            "space g h p" = "editor::ToggleSelectedDiffHunks";
+            "space g h b" = "editor::BlameHover";
+            "space g h B" = "git::Blame";
 
-            # panels and buffers
-            "space e" = "project_panel::ToggleFocus";
+            # windows
+            "space w d" = "pane::CloseActiveItem";
+            "space w m" = "workspace::ToggleZoom";
+
+            # terminal and quit
             "space t t" = "terminal_panel::Toggle";
-            "space b d" = "pane::CloseActiveItem";
             "space q q" = "zed::Quit";
 
-            # toggles
+            # toggles. Centered layout is the nearest zed has to zen mode.
             "space u h" = "editor::ToggleInlayHints";
             "space u w" = "editor::ToggleSoftWrap";
+            "space u l" = "editor::ToggleLineNumbers";
+            "space u L" = "editor::ToggleRelativeLineNumbers";
+            "space u d" = "editor::ToggleDiagnostics";
+            "space u z" = "workspace::ToggleCenteredLayout";
+            "space u Z" = "workspace::ToggleZoom";
+            "space u C" = "theme_selector::Toggle";
           };
         }
 
@@ -292,6 +356,22 @@ in {
           context = "vim_mode == visual";
           bindings = {
             backspace = "vim::SelectSmallerSyntaxNode";
+            "ctrl-n" = "editor::SelectNextSyntaxNode";
+            "ctrl-p" = "editor::SelectPreviousSyntaxNode";
+
+            # nvim's `<gv`/`>gv`: the editor actions keep the selection,
+            # vim.json's `vim::Indent` drops back to normal mode
+            ">" = "editor::Indent";
+            "<" = "editor::Outdent";
+
+            # the leader chords nvim also binds in visual mode, with the bare
+            # `space` unbound as in normal mode
+            "space" = null;
+            "space c a" = "editor::ToggleCodeActions";
+            "space c f" = "editor::FormatSelections";
+            "space s w" = "pane::DeploySearch";
+            "space g h s" = "git::ToggleStaged";
+            "space g h r" = "git::Restore";
           };
         }
 
