@@ -3,8 +3,9 @@
 # super natively (ghostty, zed, aseprite, scrcpy) do so themselves;
 # xremap covers the rest (browsers, electron, gtk), where Ctrl+C only copies.
 #
-# Works on niri and Plasma: xremap is built per compositor, since it
-# asks the compositor which app has focus.
+# xremap is built per compositor, since it asks the compositor which
+# app has focus; the compositor aspect (wayland/niri, wayland/hyprland,
+# desktopManager/plasma) sets xremap.package to its build.
 ###################################################
 {
   config,
@@ -12,21 +13,26 @@
   pkgs,
   username,
   ...
-}: let
+}:
+let
   # These bind every Super shortcut themselves, so xremap leaves them alone.
   # Aseprite's XWayland class is "Aseprite"; the regex spares guessing its case.
-  native = ["com.mitchellh.ghostty" "dev.zed.Zed" "/^[Aa]seprite$/"];
+  native = [
+    "com.mitchellh.ghostty"
+    "dev.zed.Zed"
+    "/^[Aa]seprite$/"
+  ];
 
   # scrcpy binds Super+C/X/V to device copy/cut/paste, but Super+A/Z are its
   # own commands (Super+Z pauses the display), so those still go to Android.
   scrcpy = "scrcpy";
 
   # exact_match stops Super+Shift/Ctrl combos (compositor binds) from being eaten.
-  settings = (pkgs.formats.yaml {}).generate "xremap.yaml" {
+  settings = (pkgs.formats.yaml { }).generate "xremap.yaml" {
     keymap = [
       {
         name = "scrcpy: Android select all, undo and redo";
-        application.only = [scrcpy];
+        application.only = [ scrcpy ];
         exact_match = true;
         remap = {
           "Super-a" = "C-a";
@@ -38,7 +44,7 @@
       }
       {
         name = "mac shortcuts for apps without a super binding";
-        application.not = native ++ [scrcpy];
+        application.not = native ++ [ scrcpy ];
         exact_match = true;
         remap = {
           "Super-c" = "C-c";
@@ -54,36 +60,45 @@
     ];
   };
 
-  niri = config.programs.niri.enable;
-  plasma = config.services.desktopManager.plasma6.enable;
+  cfg = config.nixify.aspect.input.mac-shortcuts;
+in
+{
+  options.nixify.aspect.input.mac-shortcuts = {
+    xremap.package = lib.options.mkOption {
+      type = lib.types.nullOr lib.types.package;
+      default = null;
+      description = "xremap build for the session's compositor; set by the compositor aspect";
+    };
+  };
 
-  xremap =
-    if plasma
-    then pkgs.xremap.kde
-    else pkgs.xremap.niri;
-in {
-  assertions = [
-    {
-      assertion = niri != plasma;
-      message = "input/mac-shortcuts needs exactly one of the wayland/niri and desktopManager/plasma aspects";
-    }
-  ];
+  config = {
+    assertions = [
+      {
+        assertion = cfg.xremap.package != null;
+        message = "input/mac-shortcuts needs a compositor aspect (wayland/niri, wayland/hyprland or desktopManager/plasma) to set its xremap.package";
+      }
+    ];
 
-  # xremap reads keyboards from /dev/input and writes a virtual one to /dev/uinput.
-  hardware.uinput.enable = true;
-  users.users.${username}.extraGroups = ["input" "uinput"];
+    # xremap reads keyboards from /dev/input and writes a virtual one to /dev/uinput.
+    hardware.uinput.enable = true;
+    users.users.${username}.extraGroups = [
+      "input"
+      "uinput"
+    ];
 
-  # A user service: the niri build needs this session's NIRI_SOCKET and the
-  # KDE build its session bus, to load the KWin script that reports focus.
-  systemd.user.services.xremap = {
-    description = "xremap macOS-style shortcuts";
-    wantedBy = ["graphical-session.target"];
-    partOf = ["graphical-session.target"];
-    after = ["graphical-session.target"];
-    serviceConfig = {
-      ExecStart = "${lib.getExe xremap} --watch=device ${settings}";
-      Restart = "on-failure";
-      RestartSec = 2;
+    # A user service: the niri build needs this session's NIRI_SOCKET, the
+    # Hyprland build its HYPRLAND_INSTANCE_SIGNATURE, and the KDE build its
+    # session bus, to load the KWin script that reports focus.
+    systemd.user.services.xremap = {
+      description = "xremap macOS-style shortcuts";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        ExecStart = "${lib.getExe cfg.xremap.package} --watch=device ${settings}";
+        Restart = "on-failure";
+        RestartSec = 2;
+      };
     };
   };
 }
