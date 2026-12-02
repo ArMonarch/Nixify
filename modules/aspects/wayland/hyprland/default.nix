@@ -43,6 +43,18 @@ in
       # Hyprland's portal has no file chooser; its portals.conf falls back to gtk.
       # Not forced, so the hyprland portal the module adds stays.
       xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      services.gnome.gnome-keyring.enable = true;
+
+      # hyprland-portals.conf lists only hyprland and gtk, and neither serves
+      # the Secret portal. Defining this replaces that file for the session.
+      xdg.portal.config.hyprland = {
+        default = [
+          "hyprland"
+          "gtk"
+        ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+        "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+      };
 
       hjem.users.${username}.xdg.config.files = {
         "hypr/hyprland.lua" = {
