@@ -410,8 +410,9 @@ binds {
   Mod+Minus { set-column-width "-10%"; }
   Mod+Equal { set-column-width "+10%"; }
 
-  // Move the focused window between the floating and the tiling layout.
-  Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+  // Float or tile the focused window. Not niri's default Mod+V: xremap
+  // turns Super+V into paste.
+  Mod+Shift+V { toggle-window-floating; }
 
   // Toggle tabbed column display mode.
   // Windows in this column will appear as vertical tabs,
