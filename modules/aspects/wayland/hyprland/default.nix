@@ -1,0 +1,60 @@
+###################################################
+# Hyprland Wayland compositor, started through UWSM, with portals,
+# utilities, and user config for NixOS
+###################################################
+{
+  config,
+  lib,
+  pkgs,
+  options,
+  username,
+  ...
+}:
+let
+  hyprland-session = pkgs.writeShellApplication {
+    name = "hyprland-session";
+    runtimeInputs = [ config.programs.uwsm.package ];
+    text = ''
+      exec uwsm start -e -D Hyprland hyprland.desktop
+    '';
+  };
+in
+{
+  config = lib.mkMerge [
+    {
+      programs.hyprland = {
+        enable = true;
+        withUWSM = true;
+      };
+
+      environment.systemPackages = with pkgs; [
+        hyprland-session
+        brightnessctl
+        playerctl
+        wl-clipboard
+        xkeyboard-config
+      ];
+
+      environment.sessionVariables = {
+        NIXOS_OZONE_WL = "1";
+        QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
+      };
+
+      # Hyprland's portal has no file chooser; its portals.conf falls back to gtk.
+      # Not forced, so the hyprland portal the module adds stays.
+      xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+      hjem.users.${username}.xdg.config.files = {
+        "hypr/hyprland.lua" = {
+          type = "copy";
+          source = ./hyprland.lua;
+        };
+      };
+    }
+
+    # xremap build for input/mac-shortcuts, only on hosts that import it
+    (lib.optionalAttrs (options ? nixify.aspect.input.mac-shortcuts) {
+      nixify.aspect.input.mac-shortcuts.xremap.package = pkgs.xremap.hyprland;
+    })
+  ];
+}

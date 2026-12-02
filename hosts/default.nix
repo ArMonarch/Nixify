@@ -143,7 +143,7 @@ in {
           "boot-loader/systemd-boot"
           "colorScheme/rose-pine"
           "console/theme"
-          "displayManager/greetd/tuigreet-niri"
+          "displayManager/greetd/tuigreet-hyprland"
           "gpu/vmware"
           "input/mac-shortcuts"
           "programs/essentials"
@@ -156,7 +156,7 @@ in {
           "programs/nixfetch"
           "security"
           "system/network"
-          "wayland/niri"
+          "wayland/hyprland"
           "wayland/swaybg"
 
           # keep `make vm/deploy` working: flakes, unfree (claude-code), ssh
