@@ -1,67 +1,87 @@
--- Minimal Hyprland 0.55 config: scrolling layout, no blur, shadows, animations or plugins.
+-- Minimal Hyprland 0.55 config: scrolling layout, quick animations, no blur, shadows or plugins.
 -- API reference: example/hyprland.lua in the Hyprland source.
 
 hl.env("XCURSOR_THEME", "BreezeX-RosePine-Linux", true)
-hl.env("XCURSOR_SIZE", "16", true)
+hl.env("XCURSOR_SIZE", "32", true)
+
+-- the laptop panel: where the cursor starts (and see MONITORS, at the end)
+local primary_monitor = "eDP-1"
 
 hl.monitor({
-  output   = "",
-  mode     = "preferred",
+  output = "",
+  mode = "preferred",
   position = "auto",
-  -- "auto" guesses 2 on the VM (its virtual monitor reports no physical size)
-  scale    = 1,
 })
 
 hl.config({
   general = {
-    layout      = "scrolling",
-    gaps_in     = 3,
-    gaps_out    = 3,
+    layout = "scrolling",
+    gaps_in = 3,
+    gaps_out = 1,
     border_size = 1,
-    col         = {
-      active_border   = { colors = { "rgb(80c8ff)", "rgb(c7ff7f)" }, angle = 45 },
+    col = {
+      active_border = { colors = { "rgb(80c8ff)", "rgb(c7ff7f)" }, angle = 45 },
       inactive_border = { colors = { "rgb(505050)", "rgb(808080)" }, angle = 45 },
     },
+    resize_on_border = true,
   },
 
   decoration = {
-    rounding = 0,
-    shadow   = { enabled = false },
-    blur     = { enabled = false },
+    rounding = 5,
+    shadow = { enabled = false },
+    blur = { enabled = false },
   },
 
-  animations = { enabled = false },
+  animations = { enabled = true },
 
   -- niri's default-column-width and preset-column-widths (Mod+R cycles them)
   scrolling = {
-    column_width             = 0.8,
-    explicit_column_widths   = "0.5, 0.9",
+    column_width = 0.8,
+    explicit_column_widths = "0.5, 0.9",
     fullscreen_on_one_column = false,
+    wrap_focus = false,
+    wrap_swapcol = false,
   },
 
   misc = {
     force_default_wallpaper = 0,
-    disable_hyprland_logo   = true,
+    disable_hyprland_logo = true,
   },
 
   input = {
     numlock_by_default = true,
     -- click to focus, like niri; hovering only routes the pointer
-    follow_mouse       = 2,
-    touchpad           = { natural_scroll = true },
+    follow_mouse = 2,
+    touchpad = { natural_scroll = true },
   },
+
+  -- start the cursor on the primary monitor, once at login; later hotplugs leave
+  -- it alone. A host without it (the VM) just keeps the first monitor.
+  cursor = { default_monitor = primary_monitor },
+  opengl = { nvidia_anti_flicker = true },
 })
+
+-------------------------------------------------------------------------------
+--- ANIMATIONS
+-------------------------------------------------------------------------------
+
+hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
+
+hl.animation({ leaf = "global", enabled = true, speed = 2, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2, bezier = "easeOutQuint", style = "popin 90%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.5, bezier = "easeOutQuint", style = "popin 90%" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "easeOutQuint", style = "slidevert" })
 
 -------------------------------------------------------------------------------
 --- KEYBINDINGS
 -------------------------------------------------------------------------------
 
-local mod      = "SUPER"
+local mod = "SUPER"
 
 -- column and scrolling actions go to the scrolling layout
 local exec_cmd = hl.dsp.exec_cmd
-local layout   = hl.dsp.layout
-local window   = hl.dsp.window
+local layout = hl.dsp.layout
+local window = hl.dsp.window
 
 -- launcher
 hl.bind("ALT + Space", exec_cmd("vicinae toggle"))
@@ -70,39 +90,34 @@ hl.bind("ALT + Space", exec_cmd("vicinae toggle"))
 hl.bind(mod .. " + Return", exec_cmd("ghostty"))
 
 -- volume, media and brightness
-hl.bind("XF86AudioRaiseVolume", exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"),
-  { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"),
-  { locked = true, repeating = true })
+hl.bind(
+  "XF86AudioRaiseVolume",
+  exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"),
+  { locked = true, repeating = true }
+)
+hl.bind(
+  "XF86AudioLowerVolume",
+  exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"),
+  { locked = true, repeating = true }
+)
 hl.bind("XF86AudioMute", exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 hl.bind("XF86AudioPlay", exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioStop", exec_cmd("playerctl stop"), { locked = true })
 hl.bind("XF86AudioPrev", exec_cmd("playerctl previous"), { locked = true })
 hl.bind("XF86AudioNext", exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86MonBrightnessUp", exec_cmd("brightnessctl --class=backlight set +10%"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", exec_cmd("brightnessctl --class=backlight set 10%-"),
-  { locked = true, repeating = true })
+hl.bind(
+  "XF86MonBrightnessUp",
+  exec_cmd("brightnessctl --class=backlight set +10%"),
+  { locked = true, repeating = true }
+)
+hl.bind(
+  "XF86MonBrightnessDown",
+  exec_cmd("brightnessctl --class=backlight set 10%-"),
+  { locked = true, repeating = true }
+)
 
 hl.bind(mod .. " + Q", window.close())
-
--- focus: columns left/right, windows within the column up/down
-hl.bind(mod .. " + H", layout("focus l"))
-hl.bind(mod .. " + L", layout("focus r"))
-hl.bind(mod .. " + J", layout("focus d"))
-hl.bind(mod .. " + K", layout("focus u"))
-
--- move: swap columns left/right, windows within the column up/down
-hl.bind(mod .. " + SHIFT + H", layout("swapcol l"))
-hl.bind(mod .. " + SHIFT + L", layout("swapcol r"))
-hl.bind(mod .. " + SHIFT + J", window.move({ direction = "down" }))
-hl.bind(mod .. " + SHIFT + K", window.move({ direction = "up" }))
-
--- monitors
-hl.bind(mod .. " + CTRL + H", hl.dsp.focus({ monitor = "l" }))
-hl.bind(mod .. " + CTRL + J", hl.dsp.focus({ monitor = "d" }))
-hl.bind(mod .. " + CTRL + K", hl.dsp.focus({ monitor = "u" }))
-hl.bind(mod .. " + CTRL + L", hl.dsp.focus({ monitor = "r" }))
 
 -- workspaces on this monitor; "r" counts empty ones, like niri's trailing empty workspace
 hl.bind(mod .. " + U", hl.dsp.focus({ workspace = "r-1" }))
@@ -138,8 +153,31 @@ hl.bind(mod .. " + Equal", layout("colresize +0.1"))
 hl.bind(mod .. " + F", window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mod .. " + SHIFT + F", window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + SHIFT + C", layout("center"))
-hl.bind(mod .. " + CTRL + C", layout("fit visible"))
+
+hl.bind(mod .. " + SHIFT + V", window.float({ action = "toggle" }))
 
 -- session
 hl.bind("CTRL + ALT + Delete", hl.dsp.exit())
 hl.bind(mod .. " + SHIFT + P", hl.dsp.dpms({ action = "off" }))
+
+-------------------------------------------------------------------------------
+--- MONITORS
+-------------------------------------------------------------------------------
+
+-- focus: columns left/right, windows within the column up/down
+hl.bind(mod .. " + H", layout("focus l"))
+hl.bind(mod .. " + J", layout("focus d"))
+hl.bind(mod .. " + K", layout("focus u"))
+hl.bind(mod .. " + L", layout("focus r"))
+
+-- move: swap columns left/right, windows within the column up/down
+hl.bind(mod .. " + SHIFT + H", layout("swapcol l"))
+hl.bind(mod .. " + SHIFT + J", window.move({ direction = "down" }))
+hl.bind(mod .. " + SHIFT + K", window.move({ direction = "up" }))
+hl.bind(mod .. " + SHIFT + L", layout("swapcol r"))
+
+-- focus the monitor to the left/right
+hl.bind(mod .. " + CTRL + H", hl.dsp.focus({ monitor = "l" }))
+hl.bind(mod .. " + CTRL + J", hl.dsp.focus({ monitor = "d" }))
+hl.bind(mod .. " + CTRL + K", hl.dsp.focus({ monitor = "u" }))
+hl.bind(mod .. " + CTRL + L", hl.dsp.focus({ monitor = "r" }))
