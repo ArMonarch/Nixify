@@ -6,9 +6,11 @@
   config,
   inputs',
   ...
-}: let
+}:
+let
   cfg = config.nixify.aspect.programs.nixfetch;
-in {
+in
+{
   options = {
     nixify.aspect.programs.nixfetch.enabled = lib.options.mkOption {
       type = lib.types.bool;

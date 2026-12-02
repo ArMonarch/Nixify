@@ -11,7 +11,8 @@
   options,
   pkgs,
   ...
-}: {
+}:
+{
   config = lib.mkMerge [
     {
       services.desktopManager.plasma6 = {
@@ -44,10 +45,6 @@
         qtvirtualkeyboard
         qttools # only exposes qdbus on PATH
         discover
-
-        # X11 session. Its "Plasma (X11)" entry stays in the session
-        # list (plasma-workspace ships it) but won't start; use Wayland.
-        kwin-x11
       ];
 
       environment.corePackages = with pkgs; [
@@ -62,7 +59,7 @@
       services.fwupd.enable = false; # firmware updates; also keeps discover out
 
       # Dr. Konqi hooks every coredump; coredumpctl is enough.
-      systemd.services."drkonqi-coredump-processor@".wantedBy = lib.mkForce [];
+      systemd.services."drkonqi-coredump-processor@".wantedBy = lib.mkForce [ ];
 
       # Baloo is in the required set, so it can't be excluded; switch its
       # indexer off by default instead. /etc/xdg is the system-wide KConfig

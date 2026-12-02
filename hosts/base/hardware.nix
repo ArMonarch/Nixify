@@ -3,8 +3,9 @@
   lib,
   modulesPath,
   ...
-}: {
-  imports = [(modulesPath + "/installer/scan/not-detected.nix")];
+}:
+{
+  imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
   boot.initrd = {
     availableKernelModules = [
@@ -14,11 +15,11 @@
       "nvme"
       "usbhid"
     ];
-    kernelModules = [];
+    kernelModules = [ ];
   };
 
-  boot.kernelModules = ["kvm-intel"];
-  boot.extraModulePackages = [];
+  boot.kernelModules = [ "kvm-intel" ];
+  boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/211daeba-5b1c-4a2e-8fcb-137aced84fac";

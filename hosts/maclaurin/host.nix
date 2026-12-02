@@ -1,4 +1,4 @@
-{username, ...}: {
+{ username, ... }: {
   # A VMware Fusion guest on an Apple Silicon Mac (mitchellh/nixos-config
   # style), switched from macOS with the Makefile at the repo root; see
   # `make help`.
@@ -23,15 +23,15 @@
   # prompt; every other sudo still asks.
   security.sudo.extraRules = [
     {
-      users = [username];
+      users = [ username ];
       commands = [
         {
           command = "/run/current-system/sw/bin/rsync";
-          options = ["NOPASSWD"];
+          options = [ "NOPASSWD" ];
         }
         {
           command = "/run/current-system/sw/bin/nixos-rebuild";
-          options = ["NOPASSWD"];
+          options = [ "NOPASSWD" ];
         }
       ];
     }
@@ -43,5 +43,5 @@
   time.timeZone = "Asia/Kathmandu";
 
   # The release of the first install; leave it alone.
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

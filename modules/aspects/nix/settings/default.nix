@@ -1,7 +1,7 @@
 ###################################################
 # Enables Nix store auto-optimisation and flakes/nix-command experimental features for NixOS
 ###################################################
-{inputs, ...}: {
+{ inputs, ... }: {
   # Enable Flake Support
   nix = {
     settings = {
@@ -21,6 +21,6 @@
 
     # Legacy `nix-shell -p` resolves through the same pin; no channels behind it.
     channel.enable = false;
-    nixPath = ["nixpkgs=flake:nixpkgs"];
+    nixPath = [ "nixpkgs=flake:nixpkgs" ];
   };
 }

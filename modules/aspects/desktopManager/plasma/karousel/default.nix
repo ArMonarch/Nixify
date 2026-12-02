@@ -5,8 +5,8 @@
 # so no extra daemon; its shortcuts appear under
 # KWin in System Settings.
 ###################################################
-{pkgs, ...}: {
-  environment.systemPackages = [pkgs.kdePackages.karousel];
+{ pkgs, ... }: {
+  environment.systemPackages = [ pkgs.kdePackages.karousel ];
 
   # Enabled through the system-wide KConfig layer, since KWin keeps
   # rewriting ~/.config/kwinrc; a user kwinrc entry still wins.

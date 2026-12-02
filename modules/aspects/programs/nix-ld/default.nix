@@ -3,7 +3,7 @@
 # apps, Electron apps) find common shared libraries.
 # NixOS always adds its base set (zlib, zstd, openssl, curl, libstdc++, ...).
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [

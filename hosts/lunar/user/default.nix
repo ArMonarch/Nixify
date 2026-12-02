@@ -4,33 +4,35 @@
   username,
   pkgs,
   ...
-}: {
+}:
+{
   # zed is the editor everywhere; --wait blocks until the buffer closes
-  environment.variables = {EDITOR = "zeditor --wait";};
+  environment.variables = {
+    EDITOR = "zeditor --wait";
+  };
 
   # user setup
   users.mutableUsers = true;
   users.users.${username} = {
     name = username;
-    extraGroups = ["wheel"];
+    extraGroups = [ "wheel" ];
     initialPassword = "initial";
     isNormalUser = true;
     home = "/home/${username}";
     shell = pkgs.fish;
 
-    packages =
-      [
-        pkgs.lazygit
-        pkgs.rose-pine-cursor
-        pkgs.scrcpy
-        pkgs.nyaa
-        pkgs.qbittorrent
-        pkgs.vlc
-      ]
-      ++ [
-        inputs'.nixvim.packages.nixvim
-        inputs'.claude-code.packages.claude-code
-      ];
+    packages = [
+      pkgs.lazygit
+      pkgs.rose-pine-cursor
+      pkgs.scrcpy
+      pkgs.nyaa
+      pkgs.qbittorrent
+      pkgs.vlc
+    ]
+    ++ [
+      inputs'.nixvim.packages.nixvim
+      inputs'.claude-code.packages.claude-code
+    ];
   };
 
   # hjem user home management setup

@@ -1,7 +1,7 @@
 ###################################################
 # Google Chrome with VA-API hardware acceleration for NixOS
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   environment.systemPackages = [
     (pkgs.google-chrome.override {
       commandLineArgs = [

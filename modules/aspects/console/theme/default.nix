@@ -5,9 +5,11 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   inherit (lib.modules) mkIf;
-in {
+in
+{
   config = mkIf (config.colorScheme != null) {
     console.colors = with config.colorScheme; [
       base00

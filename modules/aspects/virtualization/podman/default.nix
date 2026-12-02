@@ -5,7 +5,8 @@
   username,
   pkgs,
   ...
-}: {
+}:
+{
   virtualisation = {
     # Registries to search for images on `podman pull`
     containers.registries.search = [
@@ -26,7 +27,7 @@
 
       autoPrune = {
         enable = true;
-        flags = ["--all"];
+        flags = [ "--all" ];
         dates = "weekly";
       };
     };
@@ -41,6 +42,6 @@
   ];
 
   users.users.${username} = {
-    extraGroups = ["podman"];
+    extraGroups = [ "podman" ];
   };
 }

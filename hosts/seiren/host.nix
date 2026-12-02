@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   # fs, hardware and user are compulsory per host; every other setting here
   # is a host-specific tweak on an aspect's defaults.
   imports = [
@@ -22,5 +22,5 @@
   hardware.enableRedistributableFirmware = true;
 
   time.timeZone = "Asia/Kathmandu";
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

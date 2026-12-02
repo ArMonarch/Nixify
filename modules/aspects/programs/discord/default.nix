@@ -1,7 +1,7 @@
 ###################################################
 # Discord chat client for NixOS
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     discord
   ];

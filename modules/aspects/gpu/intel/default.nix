@@ -1,7 +1,7 @@
 ###################################################
 # Intel integrated graphics configuration for NixOS
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
@@ -10,7 +10,7 @@
     ];
   };
 
-  services.xserver.videoDrivers = ["modesetting"];
+  services.xserver.videoDrivers = [ "modesetting" ];
 
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD";

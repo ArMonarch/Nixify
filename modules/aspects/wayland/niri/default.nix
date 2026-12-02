@@ -7,7 +7,8 @@
   pkgs,
   username,
   ...
-}: {
+}:
+{
   config = lib.mkMerge [
     {
       programs.niri = {
@@ -34,21 +35,24 @@
 
       xdg.portal = {
         enable = true;
-        extraPortals = lib.mkForce (with pkgs; [
-          xdg-desktop-portal-gtk
-          xdg-desktop-portal-gnome
-        ]);
+        extraPortals = lib.mkForce (
+          with pkgs;
+          [
+            xdg-desktop-portal-gtk
+            xdg-desktop-portal-gnome
+          ]
+        );
         # gtk handles everything except screen capture, which needs gnome (niri
         # implements Mutter's ScreenCast API). Forced because 26.05's upstream
         # niri module defines its own defaults.
         config = {
-          common.default = ["gtk"];
+          common.default = [ "gtk" ];
           niri = {
-            default = lib.mkForce ["gtk"];
-            "org.freedesktop.impl.portal.FileChooser" = lib.mkForce ["gtk"];
-            "org.freedesktop.impl.portal.ScreenCast" = lib.mkForce ["gnome"];
-            "org.freedesktop.impl.portal.Screenshot" = lib.mkForce ["gnome"];
-            "org.freedesktop.impl.portal.RemoteDesktop" = lib.mkForce ["gnome"];
+            default = lib.mkForce [ "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "gtk" ];
+            "org.freedesktop.impl.portal.ScreenCast" = lib.mkForce [ "gnome" ];
+            "org.freedesktop.impl.portal.Screenshot" = lib.mkForce [ "gnome" ];
+            "org.freedesktop.impl.portal.RemoteDesktop" = lib.mkForce [ "gnome" ];
           };
         };
       };

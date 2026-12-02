@@ -3,14 +3,15 @@
   pkgs,
   username,
   ...
-}: {
+}:
+{
   # Bootloader
   boot.loader.systemd-boot.enable = false;
 
   boot.loader.grub.enable = true;
   boot.loader.grub.useOSProber = true;
   boot.loader.grub.efiSupport = true;
-  boot.loader.grub.devices = ["nodev"];
+  boot.loader.grub.devices = [ "nodev" ];
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking = {
@@ -84,8 +85,8 @@
     shell = pkgs.fish;
   };
 
-  nix.settings.allowed-users = ["${username}"];
+  nix.settings.allowed-users = [ "${username}" ];
 
   # The release of the first install; leave it alone.
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.11";
 }

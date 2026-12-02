@@ -6,15 +6,25 @@
   pkgs,
   config,
   ...
-}: let
+}:
+let
   cfg = config.nixify.aspect.programs.fish;
   eza_args = "--icons=auto --header --group-directories-first";
-in {
+in
+{
   options = {
     nixify.aspect.programs.fish = {
       integrations = lib.options.mkOption {
-        type = lib.types.listOf (lib.types.enum ["eza" "git"]);
-        default = ["eza" "git"];
+        type = lib.types.listOf (
+          lib.types.enum [
+            "eza"
+            "git"
+          ]
+        );
+        default = [
+          "eza"
+          "git"
+        ];
         description = "enable integrations of programs `eza | git` for fish";
       };
     };
@@ -40,11 +50,9 @@ in {
       ];
 
       shellAliases = lib.modules.mkMerge [
-        (lib.modules.mkIf
-          (builtins.elem "git" cfg.integrations)
-          {
-            glog = "git log --graph --pretty=format:'%Cred%h%Creset - %C(yellow)%d%Creset %s %C(green)(%cr)%C(bold blue) <%an>%Creset' --abbrev-commit";
-          })
+        (lib.modules.mkIf (builtins.elem "git" cfg.integrations) {
+          glog = "git log --graph --pretty=format:'%Cred%h%Creset - %C(yellow)%d%Creset %s %C(green)(%cr)%C(bold blue) <%an>%Creset' --abbrev-commit";
+        })
 
         (lib.modules.mkIf (builtins.elem "eza" cfg.integrations) {
           ls = "eza ${eza_args}";
@@ -56,7 +64,7 @@ in {
     };
 
     environment.systemPackages =
-      []
+      [ ]
       ++ lib.optional (builtins.elem "eza" cfg.integrations) pkgs.eza
       ++ lib.optional (builtins.elem "git" cfg.integrations) pkgs.git;
   };

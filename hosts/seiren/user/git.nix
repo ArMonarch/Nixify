@@ -1,8 +1,10 @@
-{lib, ...}: let
+{ lib, ... }:
+let
   inherit (lib.generators) toGitINI;
   gitUsername = "ArMonarch";
   gitEmail = "praffulthapa12@gmail.com";
-in {
+in
+{
   xdg.config.files = {
     "git/config" = {
       generator = toGitINI;

@@ -11,24 +11,27 @@
   pkgs,
   config,
   ...
-}: let
+}:
+let
   cfg = config.nixify.aspect.gaming;
 
   # `null` leaves PROTONPATH unset so umu fetches and self-updates the latest
   # UMU-Proton itself, the newest Proton without a rebuild.
   protonPath =
-    if cfg.proton.source == "umu"
-    then null
-    else if cfg.proton.source == "ge"
-    then "GE-Proton" # umu resolves this to the latest GE-Proton release
-    else "${cfg.proton.package.steamcompattool}";
+    if cfg.proton.source == "umu" then
+      null
+    else if cfg.proton.source == "ge" then
+      "GE-Proton" # umu resolves this to the latest GE-Proton release
+    else
+      "${cfg.proton.package.steamcompattool}";
 
   # These must exist inside umu's FHS container; a layer resolved on the host
   # is not resolved for the game.
-  containerPkgs = pkgs:
-    lib.optional cfg.mangohud.enable pkgs.mangohud
-    ++ lib.optional cfg.gamemode.enable pkgs.gamemode;
-in {
+  containerPkgs =
+    pkgs:
+    lib.optional cfg.mangohud.enable pkgs.mangohud ++ lib.optional cfg.gamemode.enable pkgs.gamemode;
+in
+{
   options.nixify.aspect.gaming = {
     package = lib.options.mkOption {
       type = lib.types.package;
@@ -49,7 +52,11 @@ in {
 
     proton = {
       source = lib.options.mkOption {
-        type = lib.types.enum ["umu" "ge" "pinned"];
+        type = lib.types.enum [
+          "umu"
+          "ge"
+          "pinned"
+        ];
         default = "umu";
         description = ''
           Which Proton build umu runs games under.
@@ -61,7 +68,7 @@ in {
         '';
       };
 
-      package = lib.options.mkPackageOption pkgs "proton-ge-bin" {};
+      package = lib.options.mkPackageOption pkgs "proton-ge-bin" { };
     };
 
     gamemode.enable = lib.options.mkOption {
@@ -96,7 +103,7 @@ in {
     }
 
     (lib.modules.mkIf cfg.mangohud.enable {
-      environment.systemPackages = [pkgs.mangohud];
+      environment.systemPackages = [ pkgs.mangohud ];
     })
 
     (lib.modules.mkIf cfg.gamemode.enable {

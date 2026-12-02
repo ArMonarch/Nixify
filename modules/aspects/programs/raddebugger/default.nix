@@ -4,7 +4,7 @@
 # Native graphical debugger, shipped with radbin
 # and radlink.
 ###################################################
-{self', ...}: {
+{ self', ... }: {
   # Built from master in parts/pkgs/raddbg; `nix flake update raddebugger` bumps it.
-  environment.systemPackages = [self'.packages.raddebugger];
+  environment.systemPackages = [ self'.packages.raddebugger ];
 }

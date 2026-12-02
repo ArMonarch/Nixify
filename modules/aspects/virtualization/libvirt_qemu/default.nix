@@ -5,7 +5,8 @@
   username,
   pkgs,
   ...
-}: {
+}:
+{
   virtualisation = {
     kvmgt.enable = true;
     spiceUSBRedirection.enable = true;
@@ -26,6 +27,6 @@
   services.spice-vdagentd.enable = true;
 
   users.users.${username} = {
-    extraGroups = ["libvirtd"];
+    extraGroups = [ "libvirtd" ];
   };
 }

@@ -1,5 +1,5 @@
-{modulesPath, ...}: {
-  imports = [(modulesPath + "/installer/scan/not-detected.nix")];
+{ modulesPath, ... }: {
+  imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
   boot.initrd = {
     availableKernelModules = [
@@ -11,5 +11,5 @@
     ];
   };
 
-  boot.kernelModules = ["kvm-intel"];
+  boot.kernelModules = [ "kvm-intel" ];
 }

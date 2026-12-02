@@ -7,15 +7,17 @@
   self',
   lib,
   ...
-}: let
+}:
+let
   wifiman-desktop = self'.packages.wifiman-desktop;
-in {
-  environment.systemPackages = [wifiman-desktop];
+in
+{
+  environment.systemPackages = [ wifiman-desktop ];
 
   systemd.services.wifiman-desktop = {
     description = "WiFiman Desktop daemon";
-    after = ["network.target"];
-    wantedBy = ["multi-user.target"];
+    after = [ "network.target" ];
+    wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
       ExecStart = lib.getExe' wifiman-desktop "wifiman-desktopd";

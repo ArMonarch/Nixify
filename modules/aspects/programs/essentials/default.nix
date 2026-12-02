@@ -8,7 +8,8 @@
   config,
   username,
   ...
-}: let
+}:
+let
   inherit (lib.modules) mkIf mkMerge;
 
   # Btop gradients run green, yellow, red so a meter reads hotter as it fills.
@@ -56,7 +57,8 @@
     theme[process_mid]="#${base0A}"
     theme[process_end]="#${base08}"
   '';
-in {
+in
+{
   config = mkMerge [
     {
       environment.systemPackages = with pkgs; [

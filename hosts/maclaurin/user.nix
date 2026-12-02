@@ -4,30 +4,32 @@
   username,
   pkgs,
   ...
-}: {
+}:
+{
   # nixvim below; zed isn't on this host yet
-  environment.variables = {EDITOR = "nvim";};
+  environment.variables = {
+    EDITOR = "nvim";
+  };
 
   # user setup
   users.mutableUsers = true;
   users.users.${username} = {
     name = username;
-    extraGroups = ["wheel"];
+    extraGroups = [ "wheel" ];
     initialPassword = "initial";
     isNormalUser = true;
     home = "/home/${username}";
     shell = pkgs.fish;
 
-    packages =
-      [
-        pkgs.gnumake # the repo Makefile, `make switch` inside the VM
-        pkgs.lazygit
-        pkgs.rose-pine-cursor
-      ]
-      ++ [
-        inputs'.nixvim.packages.nixvim
-        inputs'.claude-code.packages.claude-code
-      ];
+    packages = [
+      pkgs.gnumake # the repo Makefile, `make switch` inside the VM
+      pkgs.lazygit
+      pkgs.rose-pine-cursor
+    ]
+    ++ [
+      inputs'.nixvim.packages.nixvim
+      inputs'.claude-code.packages.claude-code
+    ];
   };
 
   # hjem user home management setup

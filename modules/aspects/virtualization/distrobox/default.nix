@@ -1,7 +1,7 @@
 ###################################################
 # Installs the Distrobox container management tool system wide
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   environment.systemPackages = [
     pkgs.distrobox
   ];

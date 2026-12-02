@@ -5,7 +5,8 @@
   username,
   pkgs,
   ...
-}: {
+}:
+{
   virtualisation = {
     # Registries to search for images on pull.
     containers.registries.search = [

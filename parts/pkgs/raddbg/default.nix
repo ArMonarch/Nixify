@@ -35,7 +35,7 @@ clangStdenv.mkDerivation {
   ];
 
   # build.sh owns its flags, and -D_FORTIFY_SOURCE trips on its many TUs.
-  hardeningDisable = ["fortify"];
+  hardeningDisable = [ "fortify" ];
 
   # The fetched src has no .git, so build.sh skips its `git describe` stamp.
   env.NIX_CFLAGS_COMPILE = ''-DBUILD_GIT_HASH="${src.shortRev}"'';
@@ -63,7 +63,10 @@ clangStdenv.mkDerivation {
       desktopName = "RAD Debugger";
       exec = "raddbg";
       icon = "raddbg";
-      categories = ["Development" "Debugger"];
+      categories = [
+        "Development"
+        "Debugger"
+      ];
     })
   ];
 
@@ -71,7 +74,7 @@ clangStdenv.mkDerivation {
     description = "Native, user-mode, multi-process, graphical debugger (with radbin and radlink)";
     homepage = "https://github.com/EpicGamesExt/raddebugger";
     license = lib.licenses.mit;
-    platforms = ["x86_64-linux"];
+    platforms = [ "x86_64-linux" ];
     mainProgram = "raddbg";
   };
 }

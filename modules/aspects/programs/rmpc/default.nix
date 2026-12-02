@@ -7,19 +7,29 @@
   config,
   username,
   ...
-}: let
+}:
+let
   cfg = config.nixify.aspect.programs.rmpc;
-in {
+in
+{
   options = {
     nixify.aspect.programs.rmpc = {
       configProfile = lib.options.mkOption {
-        type = lib.types.enum ["default" "full" "minimal"];
+        type = lib.types.enum [
+          "default"
+          "full"
+          "minimal"
+        ];
         default = "default";
         description = "config profile name that rmpc uses";
       };
 
       themeProfile = lib.options.mkOption {
-        type = lib.types.enum ["default" "full" "minimal"];
+        type = lib.types.enum [
+          "default"
+          "full"
+          "minimal"
+        ];
         default = "default";
         description = "theme profile name that rmpc uses";
       };
@@ -27,7 +37,7 @@ in {
   };
 
   config = {
-    environment.systemPackages = with pkgs; [rmpc];
+    environment.systemPackages = with pkgs; [ rmpc ];
 
     hjem.users.${username}.xdg.config.files = {
       # rmpc config file

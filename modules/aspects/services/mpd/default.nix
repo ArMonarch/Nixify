@@ -7,9 +7,11 @@
   config,
   username,
   ...
-}: let
+}:
+let
   cfg = config.nixify.aspect.services.mpd;
-  mpdConfig = pkgs.writeText "mpd.conf" (''
+  mpdConfig = pkgs.writeText "mpd.conf" (
+    ''
       music_directory     "${cfg.musicDirectory}"
       playlist_directory  "${cfg.playlistDirectory}"
       db_file             "${cfg.dbFile}"
@@ -31,10 +33,12 @@
     ''
     + lib.optionalString (cfg.network.port != 6600) ''
       port                  "${builtins.toString cfg.network.port}"
-    '');
-in {
+    ''
+  );
+in
+{
   options.nixify.aspect.services.mpd = {
-    package = lib.options.mkPackageOption pkgs "mpd" {};
+    package = lib.options.mkPackageOption pkgs "mpd" { };
 
     musicDirectory = lib.options.mkOption {
       type = lib.types.either lib.types.path lib.types.str;
@@ -94,11 +98,14 @@ in {
         unitConfig = lib.modules.mkMerge [
           {
             Description = "MPD, The Music Player Daemon";
-            After = ["network.target" "sound.target"];
+            After = [
+              "network.target"
+              "sound.target"
+            ];
           }
           (lib.modules.mkIf (cfg.network.startWhenNeeded) {
-            Requires = ["mpd.socket"];
-            After = ["mpd.socket"];
+            Requires = [ "mpd.socket" ];
+            After = [ "mpd.socket" ];
           })
         ];
 
@@ -110,7 +117,7 @@ in {
           Type = "notify";
         };
 
-        wantedBy = lib.modules.mkIf (!cfg.network.startWhenNeeded) ["default.target"];
+        wantedBy = lib.modules.mkIf (!cfg.network.startWhenNeeded) [ "default.target" ];
       };
 
       sockets.mpd = lib.modules.mkIf (cfg.network.startWhenNeeded) {
@@ -121,20 +128,23 @@ in {
         };
 
         socketConfig = {
-          ListenStream = let
-            tcpListen =
-              if cfg.network.listenAddress == "any"
-              then toString cfg.network.port
-              else "${cfg.network.listenAddress}:${builtins.toString cfg.network.port}";
-          in [
-            tcpListen
-            "%t/mpd/socket"
-          ];
+          ListenStream =
+            let
+              tcpListen =
+                if cfg.network.listenAddress == "any" then
+                  toString cfg.network.port
+                else
+                  "${cfg.network.listenAddress}:${builtins.toString cfg.network.port}";
+            in
+            [
+              tcpListen
+              "%t/mpd/socket"
+            ];
           Backlog = 5;
           KeepAlive = true;
         };
 
-        wantedBy = ["sockets.target"];
+        wantedBy = [ "sockets.target" ];
       };
     };
 

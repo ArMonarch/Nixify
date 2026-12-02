@@ -6,9 +6,11 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   inherit (lib.modules) mkForce;
-in {
+in
+{
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
@@ -17,7 +19,10 @@ in {
     ];
   };
 
-  services.xserver.videoDrivers = ["modesetting" "nvidia"];
+  services.xserver.videoDrivers = [
+    "modesetting"
+    "nvidia"
+  ];
 
   hardware.nvidia = {
     package = config.boot.kernelPackages.nvidiaPackages.mkDriver {

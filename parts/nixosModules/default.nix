@@ -1,7 +1,7 @@
 {
   flake.nixosModules = {
     colorScheme = {
-      imports = [./colorScheme/default.nix];
+      imports = [ ./colorScheme/default.nix ];
     };
   };
 }

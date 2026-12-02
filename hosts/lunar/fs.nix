@@ -1,4 +1,4 @@
-{username, ...}: {
+{ username, ... }: {
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-uuid/211daeba-5b1c-4a2e-8fcb-137aced84fac";

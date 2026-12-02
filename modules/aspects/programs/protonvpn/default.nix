@@ -5,7 +5,7 @@
 # connections, which is provided by the
 # `system/network` aspect.
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     proton-vpn
   ];

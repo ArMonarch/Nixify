@@ -1,7 +1,7 @@
 ###################################################
 # GNOME desktop environment configuration for NixOS
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   services.desktopManager.gnome = {
     enable = true;
   };

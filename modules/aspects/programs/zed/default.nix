@@ -7,13 +7,18 @@
   config,
   username,
   ...
-}: let
+}:
+let
   cfg = config.nixify.aspect.programs.zed;
 
   # Nix language servers the nix extension finds on PATH.
-  packages = [cfg.package pkgs.nil pkgs.nixd];
+  packages = [
+    cfg.package
+    pkgs.nil
+    pkgs.nixd
+  ];
 
-  json = pkgs.formats.json {};
+  json = pkgs.formats.json { };
 
   # Spawned from keymap.json with `reveal_target = "center"` so lazygit takes
   # the editor pane. The binary comes from the host package set.
@@ -26,7 +31,8 @@
       use_new_terminal = true;
     }
   ];
-in {
+in
+{
   options.nixify.aspect.programs.zed = {
     systemWide = lib.options.mkOption {
       type = lib.types.bool;
@@ -34,36 +40,32 @@ in {
       description = "install the zed editor system wide instead as user package";
     };
 
-    package = lib.options.mkPackageOption pkgs "zed-editor" {};
+    package = lib.options.mkPackageOption pkgs "zed-editor" { };
 
     settings = lib.options.mkOption {
       inherit (json) type;
-      default = {};
+      default = { };
       description = "configuration for zed that will be written to {file} `$XDG_CONFIG_HOME/zed/settings.json`";
     };
 
     keymap = lib.options.mkOption {
       inherit (json) type;
-      default = [];
+      default = [ ];
       description = "key bindings for zed that will be written to {file} `$XDG_CONFIG_HOME/zed/keymap.json`";
     };
   };
 
   config = lib.mkMerge [
-    (
-      lib.modules.mkIf (cfg.systemWide) {
-        environment.systemPackages = packages;
-      }
-    )
+    (lib.modules.mkIf (cfg.systemWide) {
+      environment.systemPackages = packages;
+    })
 
-    (
-      lib.modules.mkIf (!cfg.systemWide) {
-        users.users.${username}.packages = packages;
-      }
-    )
+    (lib.modules.mkIf (!cfg.systemWide) {
+      users.users.${username}.packages = packages;
+    })
 
     {
-      fonts.packages = [pkgs.nerd-fonts.iosevka];
+      fonts.packages = [ pkgs.nerd-fonts.iosevka ];
     }
 
     # defines the default configuration for the zed editor
@@ -72,7 +74,7 @@ in {
         ###############################################################
         # Appearance
         ###############################################################
-        theme = "Maple Dark";
+        theme = "Rosé Pine Moon";
         icon_theme = "Catppuccin Latte";
 
         buffer_font_family = "Iosevka Nerd Font Mono";
@@ -258,10 +260,22 @@ in {
 
             # Diagnostics by severity. `]e`/`[e` are line moves in vim.json;
             # nvim spends them on errors, and `alt-j`/`alt-k` move lines here.
-            "] e" = ["editor::GoToDiagnostic" {severity = "error";}];
-            "[ e" = ["editor::GoToPreviousDiagnostic" {severity = "error";}];
-            "] w" = ["editor::GoToDiagnostic" {severity = "warning";}];
-            "[ w" = ["editor::GoToPreviousDiagnostic" {severity = "warning";}];
+            "] e" = [
+              "editor::GoToDiagnostic"
+              { severity = "error"; }
+            ];
+            "[ e" = [
+              "editor::GoToPreviousDiagnostic"
+              { severity = "error"; }
+            ];
+            "] w" = [
+              "editor::GoToDiagnostic"
+              { severity = "warning"; }
+            ];
+            "[ w" = [
+              "editor::GoToPreviousDiagnostic"
+              { severity = "warning"; }
+            ];
 
             # files; zed's file finder lists recently opened files first, the
             # closest it has to a recent-files picker
@@ -283,7 +297,10 @@ in {
             "space /" = "pane::DeploySearch";
             "space s g" = "pane::DeploySearch";
             "space s w" = "pane::DeploySearch";
-            "space s R" = ["pane::DeploySearch" {replace_enabled = true;}];
+            "space s R" = [
+              "pane::DeploySearch"
+              { replace_enabled = true; }
+            ];
             "space s b" = "buffer_search::Deploy";
             "space s f" = "file_finder::Toggle";
             "space s s" = "outline::Toggle";
@@ -416,24 +433,72 @@ in {
             "ctrl-s" = "workspace::Save";
             "cmd-s" = "workspace::Save";
 
-            "alt-1" = ["pane::ActivateItem" 0];
-            "alt-2" = ["pane::ActivateItem" 1];
-            "alt-3" = ["pane::ActivateItem" 2];
-            "alt-4" = ["pane::ActivateItem" 3];
-            "alt-5" = ["pane::ActivateItem" 4];
-            "alt-6" = ["pane::ActivateItem" 5];
-            "alt-7" = ["pane::ActivateItem" 6];
-            "alt-8" = ["pane::ActivateItem" 7];
+            "alt-1" = [
+              "pane::ActivateItem"
+              0
+            ];
+            "alt-2" = [
+              "pane::ActivateItem"
+              1
+            ];
+            "alt-3" = [
+              "pane::ActivateItem"
+              2
+            ];
+            "alt-4" = [
+              "pane::ActivateItem"
+              3
+            ];
+            "alt-5" = [
+              "pane::ActivateItem"
+              4
+            ];
+            "alt-6" = [
+              "pane::ActivateItem"
+              5
+            ];
+            "alt-7" = [
+              "pane::ActivateItem"
+              6
+            ];
+            "alt-8" = [
+              "pane::ActivateItem"
+              7
+            ];
             "alt-9" = "pane::ActivateLastItem";
 
-            "cmd-1" = ["pane::ActivateItem" 0];
-            "cmd-2" = ["pane::ActivateItem" 1];
-            "cmd-3" = ["pane::ActivateItem" 2];
-            "cmd-4" = ["pane::ActivateItem" 3];
-            "cmd-5" = ["pane::ActivateItem" 4];
-            "cmd-6" = ["pane::ActivateItem" 5];
-            "cmd-7" = ["pane::ActivateItem" 6];
-            "cmd-8" = ["pane::ActivateItem" 7];
+            "cmd-1" = [
+              "pane::ActivateItem"
+              0
+            ];
+            "cmd-2" = [
+              "pane::ActivateItem"
+              1
+            ];
+            "cmd-3" = [
+              "pane::ActivateItem"
+              2
+            ];
+            "cmd-4" = [
+              "pane::ActivateItem"
+              3
+            ];
+            "cmd-5" = [
+              "pane::ActivateItem"
+              4
+            ];
+            "cmd-6" = [
+              "pane::ActivateItem"
+              5
+            ];
+            "cmd-7" = [
+              "pane::ActivateItem"
+              6
+            ];
+            "cmd-8" = [
+              "pane::ActivateItem"
+              7
+            ];
             "cmd-9" = "pane::ActivateLastItem";
           };
         }

@@ -1,7 +1,7 @@
 ###################################################
 # Vesktop custom Discord client for NixOS
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     vesktop
   ];

@@ -1,6 +1,6 @@
 ###################################################
 # Boots the Zen Linux kernel for NixOS
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
 }

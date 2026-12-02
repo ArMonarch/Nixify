@@ -1,7 +1,7 @@
 ###################################################
 # GRUB boot-loader configuration for NixOS (enables GRUB with OS prober, disables systemd-boot)
 ###################################################
-{lib, ...}: {
+{ lib, ... }: {
   # enable and default configurations for grub boot-loader
   boot.loader.grub = {
     enable = true;

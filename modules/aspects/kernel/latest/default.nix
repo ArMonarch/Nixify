@@ -1,6 +1,6 @@
 ###################################################
 # Boots the latest mainline Linux kernel for NixOS
 ###################################################
-{pkgs, ...}: {
+{ pkgs, ... }: {
   boot.kernelPackages = pkgs.linuxPackages_latest;
 }

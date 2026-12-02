@@ -1,12 +1,14 @@
 ###################################################
 # greetd display manager with tuigreet greeter launching the Niri session
 ###################################################
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   compositor_startcmd = "niri-session";
   extra_config = "--remember --asterisks --container-padding 2";
   theme = "--theme 'border=magenta;text=cyan;prompt=green;time=red;action=blue;button=yellow;container=black;input=red'";
   time_format = "--time --time-format '%B %d, %Y | %H:%M'";
-in {
+in
+{
   services.greetd = {
     enable = true;
     settings = {

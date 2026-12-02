@@ -1,7 +1,7 @@
 ###################################################
 # systemd-boot boot-loader configuration for NixOS (enables systemd-boot with EFI variables, disables GRUB)
 ###################################################
-{lib, ...}: {
+{ lib, ... }: {
   # make so that boot-loader can touch efi variables
   boot.loader.efi.canTouchEfiVariables = true;
 

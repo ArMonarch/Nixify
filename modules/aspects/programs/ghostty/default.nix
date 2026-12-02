@@ -7,7 +7,8 @@
   config,
   username,
   ...
-}: let
+}:
+let
   cfg = config.nixify.aspect.programs.ghostty;
 
   # the nixfetch aspect may not be imported on this host, in which case its
@@ -16,10 +17,11 @@
 
   keyValueSettings = {
     listsAsDuplicateKeys = true;
-    mkKeyValue = lib.generators.mkKeyValueDefault {} " = ";
+    mkKeyValue = lib.generators.mkKeyValueDefault { } " = ";
   };
   keyValue = pkgs.formats.keyValue keyValueSettings;
-in {
+in
+{
   options.nixify.aspect.programs.ghostty = {
     systemWide = lib.options.mkOption {
       type = lib.types.bool;
@@ -27,44 +29,47 @@ in {
       description = "install ghostty terminal emulator system wide instead as user package";
     };
 
-    package = lib.options.mkPackageOption pkgs "ghostty" {};
+    package = lib.options.mkPackageOption pkgs "ghostty" { };
 
     font = lib.options.mkOption {
-      type = lib.types.enum ["jetbrains" "jetbrains-mono" "iosevka" "iosevka-mono" "mononoki" "mononoki-mono"];
+      type = lib.types.enum [
+        "jetbrains"
+        "jetbrains-mono"
+        "iosevka"
+        "iosevka-mono"
+        "mononoki"
+        "mononoki-mono"
+      ];
       default = "jetbrains";
       description = "font the ghostty will use by default";
     };
 
     settings = lib.options.mkOption {
       inherit (keyValue) type;
-      default = {};
+      default = { };
       description = "configuration for ghostty that will be written to all users {file} `$XDG_CONFIG_HOME/ghostty/config`";
     };
   };
 
   config = lib.mkMerge [
-    (
-      lib.modules.mkIf (cfg.systemWide) {
-        environment.corePackages = [cfg.package];
-      }
-    )
+    (lib.modules.mkIf (cfg.systemWide) {
+      environment.corePackages = [ cfg.package ];
+    })
 
-    (
-      lib.modules.mkIf (!cfg.systemWide) {
-        users.users.${username}.packages = [cfg.package];
-      }
-    )
+    (lib.modules.mkIf (!cfg.systemWide) {
+      users.users.${username}.packages = [ cfg.package ];
+    })
 
     (lib.modules.mkIf (cfg.font == "jetbrains" || cfg.font == "jetbrains-mono") {
-      fonts.packages = [pkgs.nerd-fonts.jetbrains-mono];
+      fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
     })
 
     (lib.modules.mkIf (cfg.font == "iosevka" || cfg.font == "iosevka-mono") {
-      fonts.packages = [pkgs.nerd-fonts.iosevka];
+      fonts.packages = [ pkgs.nerd-fonts.iosevka ];
     })
 
     (lib.modules.mkIf (cfg.font == "mononoki" || cfg.font == "mononoki-mono") {
-      fonts.packages = [pkgs.nerd-fonts.mononoki];
+      fonts.packages = [ pkgs.nerd-fonts.mononoki ];
     })
 
     # defines the default configuration for the ghostty terminal emulator

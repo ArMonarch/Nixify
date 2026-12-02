@@ -3,8 +3,8 @@
   description = "My vastly overengineered monorepo for everything NixOS";
 
   inputs = {
-    # NixOS official source, using the nixos-26.05 branch
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    # NixOS official source, using the nixos-26.11 branch
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # NixOS official source, using the nixos-unstable branch
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -65,8 +65,9 @@
     };
   };
 
-  outputs = inputs @ {flake-parts, ...}:
-    flake-parts.lib.mkFlake {inherit inputs;} {
+  outputs =
+    inputs@{ flake-parts, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
       # Systems for which attributes of perSystem will be built.
       systems = import inputs.systems;
 

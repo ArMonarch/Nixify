@@ -3,7 +3,8 @@
   lib,
   nixify-lib,
   ...
-}: let
+}:
+let
   inherit (lib) concatLists singleton;
   inherit (nixify-lib) mkNixosSystem;
 
@@ -13,27 +14,33 @@
 
   aspectPaths = modulePath + /aspects; # the module that define an aspect of the confuguration
 
-  mkModulesFor = host: {
-    aspects ? [],
-    extraModules ? [],
-  }: let
-    normalize = aspect:
-      if builtins.isString aspect
-      then aspectPaths + /${aspect}
-      else throw "type of aspect must be string";
-  in
+  mkModulesFor =
+    host:
+    {
+      aspects ? [ ],
+      extraModules ? [ ],
+    }:
+    let
+      normalize =
+        aspect:
+        if builtins.isString aspect then
+          aspectPaths + /${aspect}
+        else
+          throw "type of aspect must be string";
+    in
     concatLists [
       (singleton ./${host}/host.nix)
       (map normalize aspects)
       extraModules
     ];
-in {
+in
+{
   flake.nixosConfigurations = {
     base = mkNixosSystem {
       hostname = "base";
       username = "frenzfries";
       system = "x86_64-linux";
-      modules = mkModulesFor "base" {};
+      modules = mkModulesFor "base" { };
     };
 
     lunar = mkNixosSystem {

@@ -27,13 +27,13 @@ stdenvNoCC.mkDerivation {
   version = "1.2.8";
 
   src =
-    if stdenv.hostPlatform.system == "x86_64-linux"
-    then
+    if stdenv.hostPlatform.system == "x86_64-linux" then
       fetchurl {
         url = "https://desktop.wifiman.com/wifiman-desktop-1.2.8-amd64.deb";
         hash = "sha256-R+MbwxfnBV9VcYWeM1NM08LX1Mz9+fy4r6uZILydlks=";
       }
-    else throw "Unsupported System: ${stdenv.hostPlatform.system}";
+    else
+      throw "Unsupported System: ${stdenv.hostPlatform.system}";
 
   nativeBuildInputs = [
     autoPatchelfHook
@@ -51,7 +51,11 @@ stdenvNoCC.mkDerivation {
     wirelesstools
   ];
 
-  phases = ["unpackPhase" "installPhase" "fixupPhase"];
+  phases = [
+    "unpackPhase"
+    "installPhase"
+    "fixupPhase"
+  ];
 
   unpackPhase = ''
     runHook preUnpack
@@ -74,38 +78,38 @@ stdenvNoCC.mkDerivation {
     # WireGuard userspace tooling on PATH (plus the bundled wireguard-go).
     makeWrapper $out/lib/wifiman-desktop/wifiman-desktopd $out/bin/wifiman-desktopd \
       --prefix PATH : ${
-      lib.makeBinPath [
-        iw
-        net-tools
-        wirelesstools
-        wireguard-tools
-        iproute2
-        iptables
-        nftables
-        openresolv
-        procps
-      ]
-    } \
+        lib.makeBinPath [
+          iw
+          net-tools
+          wirelesstools
+          wireguard-tools
+          iproute2
+          iptables
+          nftables
+          openresolv
+          procps
+        ]
+      } \
       --prefix PATH : $out/lib/wifiman-desktop
 
     wrapProgram $out/bin/wifiman-desktop \
       --prefix PATH : ${
-      lib.makeBinPath [
-        desktop-file-utils
-      ]
-    } \
+        lib.makeBinPath [
+          desktop-file-utils
+        ]
+      } \
       --prefix LD_LIBRARY_PATH : ${
-      lib.makeLibraryPath [
-        libayatana-appindicator
-      ]
-    }
+        lib.makeLibraryPath [
+          libayatana-appindicator
+        ]
+      }
   '';
 
   meta = {
     description = "Ubiquiti WiFiman Desktop — network scanning, device discovery and Teleport VPN client";
     homepage = "https://www.wifiman.com/desktop";
     license = lib.licenses.unfree;
-    platforms = ["x86_64-linux"];
+    platforms = [ "x86_64-linux" ];
     mainProgram = "wifiman-desktop";
   };
 }
