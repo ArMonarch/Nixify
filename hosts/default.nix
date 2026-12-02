@@ -94,7 +94,7 @@ in {
           "cpu/intel"
           "colorScheme/rose-pine"
           "console/theme"
-          "displayManager/greetd/tuigreet-niri"
+          "displayManager/greetd/tuigreet-hyprland"
           "gpu/intel-nvidia"
           "input/mac-shortcuts"
           "kernel/zen"
@@ -120,7 +120,7 @@ in {
           "services/power"
           "security"
           "system/network"
-          "wayland/niri"
+          "wayland/hyprland"
           "wayland/swaybg"
 
           "nix/settings"
