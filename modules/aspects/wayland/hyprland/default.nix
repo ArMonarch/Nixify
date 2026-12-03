@@ -35,6 +35,11 @@ in
         xkeyboard-config
       ];
 
+      fonts.packages = with pkgs; [
+        noto-fonts-cjk-sans
+        noto-fonts-color-emoji
+      ];
+
       environment.sessionVariables = {
         NIXOS_OZONE_WL = "1";
         QT_QPA_PLATFORMTHEME = "xdgdesktopportal";

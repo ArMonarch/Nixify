@@ -24,6 +24,11 @@
         xwayland-satellite
       ];
 
+      fonts.packages = with pkgs; [
+        noto-fonts-cjk-sans
+        noto-fonts-color-emoji
+      ];
+
       environment.sessionVariables = {
         XDG_CURRENT_DESKTOP = "niri";
         XDG_SESSION_TYPE = "wayland";
