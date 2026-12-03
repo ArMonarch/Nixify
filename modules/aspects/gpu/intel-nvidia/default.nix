@@ -6,11 +6,12 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   inherit (lib.modules) mkForce;
-in
-{
+in {
+  # Loading i915 (intel graphics drives) in the intrid makes it register first
+  boot.initrd.kernelModules = ["i915"];
+
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
