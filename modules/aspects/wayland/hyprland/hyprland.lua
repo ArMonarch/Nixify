@@ -89,9 +89,6 @@ local window = hl.dsp.window
 -- launcher
 hl.bind("ALT + Space", exec_cmd("vicinae toggle"))
 
--- terminal, so a broken launcher never locks you out
-hl.bind(mod .. " + Return", exec_cmd("ghostty"))
-
 -- volume, media and brightness
 hl.bind(
   "XF86AudioRaiseVolume",
@@ -220,3 +217,90 @@ hl.bind(mod .. " + CTRL + L", hl.dsp.focus({ monitor = "r" }))
 -- columns
 hl.bind(mod .. " + BracketLeft", layout("consume_or_expel prev"))
 hl.bind(mod .. " + BracketRight", layout("consume_or_expel next"))
+
+-------------------------------------------------------------------------------
+--- Workspace Layout Toggle (Scrolling / Floating)
+-------------------------------------------------------------------------------
+
+-- Floating workspaces by id, kept in a file: a config reload clears all Lua
+-- state, and XDG_RUNTIME_DIR is wiped at logout. The shell reads the same file
+-- for its square (scrolling) / circle (floating) workspace icon.
+local FLOATING_WORKSPACES_DIRECTORY = os.getenv("XDG_RUNTIME_DIR") .. "/state/hyprland"
+local FLOATING_WORKSPACES_FILE = FLOATING_WORKSPACES_DIRECTORY .. "/floating_workspaces_file"
+
+local floating_workspaces = {}
+
+-- Load the file on hyrpland into to an lua table
+local initial_file = io.open(FLOATING_WORKSPACES_FILE, "r")
+if initial_file then
+  for line in initial_file:lines() do
+    local id = tonumber(line)
+    if id then floating_workspaces[id] = true end
+  end
+  initial_file:close()
+end
+
+local floating_workspaces_save = function()
+  os.execute("mkdir -p '" .. FLOATING_WORKSPACES_DIRECTORY .. "'")
+  local file = io.open(FLOATING_WORKSPACES_FILE, "w")
+  if not file then return end
+  for id in pairs(floating_workspaces) do file:write(id, "\n") end
+  file:close()
+end
+
+-- "toggle" only when the state differs: float's action values are not validated
+local window_set_floating = function(target)
+  if not target.floating then
+    hl.dispatch(window.float({ action = "toggle", window = target }))
+  end
+end
+local window_unset_floating = function(target)
+  if target.floating then
+    hl.dispatch(window.float({ action = "toggle", window = target }))
+  end
+end
+
+-- Global, so scripts and the shell can call it over IPC:
+--   hyprctl eval 'WorkspaceToggleFloating()'   -- active workspace
+--   hyprctl eval 'WorkspaceToggleFloating(3)'  -- workspace 3
+function WorkspaceToggleFloating(id)
+  local workspace
+  if id then workspace = hl.get_workspace(id) else workspace = hl.get_active_workspace() end
+  if not workspace or workspace.special then return end
+
+  -- if workspace is in floating_workspaces[id] then the workspace is floating
+  -- should_float is compliment of floating_workspaces[id]
+  local should_float = not floating_workspaces[workspace.id]
+  floating_workspaces[workspace.id] = should_float or nil
+  for _, it in ipairs(hl.get_workspace_windows(workspace)) do
+    if should_float then window_set_floating(it) else window_unset_floating(it) end
+  end
+  floating_workspaces_save()
+
+  -- tells the shell to redraw the workspace's square/circle icon
+  hl.dispatch(hl.dsp.event("workspace_layout>>" .. workspace.id .. "," .. (should_float and "floating" or "scrolling")))
+end
+
+-- windows opened on a floating workspace float
+hl.on("window.open", function(new_window)
+  if new_window and new_window.workspace and floating_workspaces[new_window.workspace.id] then
+    window_set_floating(new_window)
+  end
+end)
+
+-- windows moved into a floating workspace float; moved out, they stay as they are
+hl.on("window.move_to_workspace", function(moved_window)
+  if moved_window and moved_window.workspace and floating_workspaces[moved_window.workspace.id] then
+    window_set_floating(moved_window)
+  end
+end)
+
+-- A removed workspace's id can come back as a new workspace: that one starts
+-- scrolling. The removed workspace arrives expired, so its id can't be read:
+-- drop every saved id that no longer has a workspace instead, and resync the file.
+hl.on("workspace.removed", function()
+  for id in pairs(floating_workspaces) do
+    if not hl.get_workspace(id) then floating_workspaces[id] = nil end
+  end
+  floating_workspaces_save()
+end)

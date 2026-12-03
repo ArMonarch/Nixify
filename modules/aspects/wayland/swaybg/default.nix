@@ -1,7 +1,7 @@
 ###################################################
 # swaybg Wayland wallpaper systemd user service for NixOS
 ###################################################
-{ pkgs, ... }: {
+{ pkgs, username, ... }: {
   systemd.user.services."swaybg" = {
     name = "swaybg.service";
     description = "Wallpaper tool for Wayland compositors";
@@ -14,7 +14,13 @@
     };
 
     serviceConfig = {
-      ExecStart = "${pkgs.swaybg}/bin/swaybg -m fill -i ${./wallpapers/fuji.jpg}";
+      ExecStart = pkgs.writeShellScript "swaybg" ''
+        for f in /home/${username}/Pictures/Wallpapers/default.{png,jpg,jpeg}; do
+          [ -e "$f" ] && ${pkgs.swaybg}/bin/swaybg -m fill -i "$f"
+        done
+        echo "no default.png/jpg/jpeg in /home/${username}/Pictures/Wallpapers" >&2
+        exit 1
+      '';
       Restart = "on-failure";
     };
 
