@@ -40,7 +40,7 @@ hl.config({
   -- niri's default-column-width and preset-column-widths (Mod+R cycles them)
   scrolling = {
     column_width = 0.8,
-    explicit_column_widths = "0.5, 0.9",
+    explicit_column_widths = "0.5, 0.8",
     fullscreen_on_one_column = false,
     wrap_focus = false,
     wrap_swapcol = false,
@@ -53,6 +53,7 @@ hl.config({
 
   input = {
     numlock_by_default = true,
+    kb_options = "compose:ralt",
     -- click to focus, like niri; hovering only routes the pointer
     follow_mouse = 2,
     touchpad = { natural_scroll = true },
@@ -82,38 +83,37 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "easeOut
 local mod = "SUPER"
 
 -- column and scrolling actions go to the scrolling layout
-local exec_cmd = hl.dsp.exec_cmd
 local layout = hl.dsp.layout
 local window = hl.dsp.window
 
 -- launcher
-hl.bind("ALT + Space", exec_cmd("vicinae toggle"))
+hl.bind("ALT + Space", hl.dsp.exec_cmd("vicinae toggle"))
 
 -- volume, media and brightness
 hl.bind(
   "XF86AudioRaiseVolume",
-  exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"),
+  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"),
   { locked = true, repeating = true }
 )
 hl.bind(
   "XF86AudioLowerVolume",
-  exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"),
+  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"),
   { locked = true, repeating = true }
 )
-hl.bind("XF86AudioMute", exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
-hl.bind("XF86AudioMicMute", exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
-hl.bind("XF86AudioPlay", exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioStop", exec_cmd("playerctl stop"), { locked = true })
-hl.bind("XF86AudioPrev", exec_cmd("playerctl previous"), { locked = true })
-hl.bind("XF86AudioNext", exec_cmd("playerctl next"), { locked = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl stop"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind(
   "XF86MonBrightnessUp",
-  exec_cmd("brightnessctl --class=backlight set +10%"),
+  hl.dsp.exec_cmd("brightnessctl --class=backlight set +10%"),
   { locked = true, repeating = true }
 )
 hl.bind(
   "XF86MonBrightnessDown",
-  exec_cmd("brightnessctl --class=backlight set 10%-"),
+  hl.dsp.exec_cmd("brightnessctl --class=backlight set 10%-"),
   { locked = true, repeating = true }
 )
 
@@ -152,7 +152,8 @@ hl.bind(mod .. " + SHIFT + V", window.float({ action = "toggle" }))
 
 -- session
 hl.bind("CTRL + ALT + Delete", hl.dsp.exit())
-hl.bind(mod .. " + SHIFT + P", hl.dsp.dpms({ action = "off" }))
+-- monitors off/on; the same key wakes them, since key_press_enables_dpms is off
+hl.bind("CTRL + SHIFT + Escape", hl.dsp.dpms({ action = "toggle" }))
 
 -------------------------------------------------------------------------------
 --- Windows + Workspace Movement KeyBinds
