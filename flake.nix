@@ -57,10 +57,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # RAD Debugger source, tracking master. Not followed as a flake: its
-    # flake.nix only carries a devShell, so we build it in parts/pkgs/raddbg.
+    # hyprland
+    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
+
+    # raddebugger
     raddebugger = {
-      url = "github:EpicGamesExt/raddebugger";
+      url = "github:EpicGamesExt/raddebugger/cd41ba199bbe091d348a9b2be5a3528cb8acbff0";
       flake = false;
     };
   };

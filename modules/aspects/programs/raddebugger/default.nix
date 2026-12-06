@@ -5,6 +5,6 @@
 # and radlink.
 ###################################################
 { self', ... }: {
-  # Built from master in parts/pkgs/raddbg; `nix flake update raddebugger` bumps it.
+  # Built in parts/pkgs/raddbg from the commit pinned in flake.nix.
   environment.systemPackages = [ self'.packages.raddebugger ];
 }

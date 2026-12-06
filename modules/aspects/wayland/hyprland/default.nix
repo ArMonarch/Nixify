@@ -1,6 +1,7 @@
 ###################################################
-# Hyprland Wayland compositor, started through UWSM, with portals,
-# utilities, and user config for NixOS
+# Hyprland Wayland compositor from the hyprland flake input (the version
+# pinned in flake.nix), started through UWSM, with portals, utilities,
+# and user config for NixOS
 ###################################################
 {
   config,
@@ -8,6 +9,7 @@
   pkgs,
   options,
   username,
+  inputs',
   ...
 }:
 let
@@ -22,9 +24,19 @@ in
 {
   config = lib.mkMerge [
     {
+      # Hyprland and its portal from the hyprland flake input, kept in step
       programs.hyprland = {
         enable = true;
         withUWSM = true;
+        package = inputs'.hyprland.packages.hyprland;
+        portalPackage = inputs'.hyprland.packages.xdg-desktop-portal-hyprland;
+      };
+
+      # Prebuilt Hyprland for the flake input's package, instead of compiling it
+      nix.settings = {
+        substituters = [ "https://hyprland.cachix.org" ];
+        trusted-substituters = [ "https://hyprland.cachix.org" ];
+        trusted-public-keys = [ "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" ];
       };
 
       environment.systemPackages = with pkgs; [
