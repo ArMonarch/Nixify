@@ -155,21 +155,6 @@ in
           slangd.binary.ignore_system_version = false;
         };
 
-        languages = {
-          # C/C++ projects here run their own tooling; clangd fights it. No
-          # server means no formatter, so save must leave the buffer alone.
-          "C++" = {
-            enable_language_server = false;
-            completions.lsp = false;
-            format_on_save = "off";
-          };
-          "C" = {
-            enable_language_server = false;
-            completions.lsp = false;
-            format_on_save = "off";
-          };
-        };
-
         # the icon theme set above, and nix support backed by nil and nixd
         auto_install_extensions = {
           catppuccin-icons = true;
