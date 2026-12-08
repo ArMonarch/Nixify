@@ -29,6 +29,7 @@
     # input and nixvim builds its pkgs without allowUnfree, breaking eval.
     nixvim = {
       url = "github:ArMonarch/Nixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # nixfetch: fetch util wirtten in odin lang
@@ -45,31 +46,33 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # firefox nightly builds
+    # firefox nightly builds flake
     firefox-nightly = {
       url = "github:nix-community/flake-firefox-nightly";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # claude code latest
+    # claude code build flake
     claude-code = {
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # hyprland
-    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
+    # hyprland build flake
+    hyprland = {
+      url = "github:hyprwm/Hyprland/v0.57.2";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
 
-    # raddebugger
+    # raddebugger src
     raddebugger = {
       url = "github:EpicGamesExt/raddebugger/cd41ba199bbe091d348a9b2be5a3528cb8acbff0";
       flake = false;
     };
   };
 
-  outputs =
-    inputs@{ flake-parts, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
+  outputs = inputs @ {flake-parts, ...}:
+    flake-parts.lib.mkFlake {inherit inputs;} {
       # Systems for which attributes of perSystem will be built.
       systems = import inputs.systems;
 
