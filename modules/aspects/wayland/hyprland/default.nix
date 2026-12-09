@@ -74,7 +74,7 @@ in
       };
 
       hjem.users.${username}.xdg.config.files = {
-        # A writable copy, so script/hypr-watch.sh can write edits into it
+        # A writable copy, so script/config-watch.sh can write edits into it
         # between rebuilds; a rebuild puts the repo's version back.
         "hypr/hyprland.lua" = {
           type = "copy";
