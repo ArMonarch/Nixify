@@ -1,6 +1,6 @@
 # Catppuccin Macchiato by https://github.com/catppuccin/catppuccin (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "24273a";
     base01 = "1e2030";
     base02 = "363a4f";
@@ -18,4 +18,5 @@
     base0E = "c6a0f6";
     base0F = "f0c6c6";
   };
+  nixify.colorScheme.ghosttyTheme = "Catppuccin Macchiato";
 }

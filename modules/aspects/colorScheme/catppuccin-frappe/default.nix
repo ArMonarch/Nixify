@@ -1,6 +1,6 @@
 # Catppuccin Frappe by https://github.com/catppuccin/catppuccin (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "303446";
     base01 = "292c3c";
     base02 = "414559";
@@ -18,4 +18,5 @@
     base0E = "ca9ee6";
     base0F = "eebebe";
   };
+  nixify.colorScheme.ghosttyTheme = "Catppuccin Frappe";
 }

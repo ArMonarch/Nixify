@@ -52,7 +52,6 @@ in
           "boot-loader/systemd-boot"
           "cpu/intel"
           "colorScheme/rose-pine"
-          "console/theme"
           "desktopManager/plasma"
           "desktopManager/plasma/karousel"
           "displayManager/plasma-login-manager"
@@ -100,7 +99,6 @@ in
           "boot-loader/systemd-boot"
           "cpu/intel"
           "colorScheme/rose-pine"
-          "console/theme"
           "displayManager/greetd/tuigreet-hyprland"
           "gpu/intel-nvidia"
           "input/mac-shortcuts"
@@ -149,7 +147,6 @@ in
         aspects = [
           "boot-loader/systemd-boot"
           "colorScheme/rose-pine"
-          "console/theme"
           "displayManager/greetd/tuigreet-hyprland"
           "gpu/vmware"
           "input/mac-shortcuts"

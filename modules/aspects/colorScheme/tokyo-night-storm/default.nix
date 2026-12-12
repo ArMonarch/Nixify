@@ -1,6 +1,6 @@
 # Tokyo Night Storm by Michaël Ball (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "24283b";
     base01 = "16161e";
     base02 = "343a52";
@@ -18,4 +18,5 @@
     base0E = "bb9af7";
     base0F = "f7768e";
   };
+  nixify.colorScheme.ghosttyTheme = "TokyoNight Storm";
 }

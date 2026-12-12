@@ -27,6 +27,7 @@ hl.config({
 			inactive_border = { colors = { "rgb(505050)", "rgb(808080)" }, angle = 45 },
 		},
 		resize_on_border = true,
+		snap = { enabled = true },
 	},
 
 	decoration = {

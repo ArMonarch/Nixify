@@ -1,6 +1,6 @@
 # Rosé Pine Moon by Emilia Dunfelt <edun@dunfelt.se> (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "232136";
     base01 = "2a273f";
     base02 = "393552";
@@ -18,4 +18,5 @@
     base0E = "f6c177";
     base0F = "56526e";
   };
+  nixify.colorScheme.ghosttyTheme = "Rose Pine Moon";
 }

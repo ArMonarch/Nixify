@@ -1,6 +1,6 @@
 # Everforest by Sainnhe Park (https://github.com/sainnhe) (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "2d353b";
     base01 = "343f44";
     base02 = "475258";
@@ -18,4 +18,5 @@
     base0E = "d699b6";
     base0F = "9da9a0";
   };
+  nixify.colorScheme.ghosttyTheme = "Everforest Dark Med";
 }

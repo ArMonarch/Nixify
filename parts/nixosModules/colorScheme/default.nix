@@ -1,10 +1,27 @@
-{ lib, ... }:
+###################################################
+# Base16 colorScheme for NixOS: a host picks a palette (a colorScheme/<name>
+# aspect) and turns on the targets it wants themed; every target starts off
+###################################################
+{ config, lib, ... }:
 let
   inherit (lib.options) mkOption;
-  inherit (lib.types) attrsOf nullOr strMatching;
+  inherit (lib.types) attrsOf nullOr str strMatching;
+  inherit (lib.attrsets) attrNames filterAttrs;
+  inherit (lib.strings) concatStringsSep;
+
+  cfg = config.nixify.colorScheme;
+  enabledTargets = attrNames (filterAttrs (_: target: target.enable) cfg.targets);
 in
 {
-  options.colorScheme = mkOption {
+  imports = [
+    ./targets/btop.nix
+    ./targets/console.nix
+    ./targets/fish.nix
+    ./targets/ghostty.nix
+    ./targets/hyprland.nix
+  ];
+
+  options.nixify.colorScheme.palette = mkOption {
     type = nullOr (attrsOf (strMatching "[0-9a-fA-F]{6}"));
     default = null;
     example = {
@@ -26,6 +43,20 @@ in
       base0E = "fca7ea";
       base0F = "c53b53";
     };
-    description = "A scheme following the base16 standard. This value must be attrs set of base16 standard";
+    description = "The base16 palette, base00 to base0F as rrggbb hex; a colorScheme/<name> aspect sets it.";
   };
+
+  options.nixify.colorScheme.ghosttyTheme = mkOption {
+    type = nullOr str;
+    default = null;
+    example = "Rose Pine";
+    description = "The name of Ghostty's built-in theme that matches the palette, or null when none does.";
+  };
+
+  config.assertions = [
+    {
+      assertion = cfg.palette != null || enabledTargets == [ ];
+      message = "nixify.colorScheme.targets (${concatStringsSep ", " enabledTargets}) need a palette: import a colorScheme/<name> aspect.";
+    }
+  ];
 }

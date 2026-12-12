@@ -9,6 +9,14 @@
 
   networking.firewall.enable = true;
 
+  # what the colorScheme themes; each target is off until enabled here
+  nixify.colorScheme.targets = {
+    console.enable = true;
+    btop.enable = true;
+    fish.enable = true;
+    ghostty.enable = true;
+  };
+
   nixify.aspect.programs.ghostty = {
     font = "jetbrains";
     # KWin draws the title bar, so plasma's window buttons and theme apply.

@@ -1,6 +1,6 @@
 # Gruvbox dark, medium by Dawid Kurek (dawikur@gmail.com), morhetz (https://github.com/morhetz/gruvbox) (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "282828";
     base01 = "3c3836";
     base02 = "504945";
@@ -18,4 +18,5 @@
     base0E = "d3869b";
     base0F = "d65d0e";
   };
+  nixify.colorScheme.ghosttyTheme = "Gruvbox Dark";
 }

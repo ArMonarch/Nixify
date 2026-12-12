@@ -1,6 +1,6 @@
 # OneDark by Lalit Magant (http://github.com/tilal6991) (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "282c34";
     base01 = "353b45";
     base02 = "3e4451";
@@ -18,4 +18,5 @@
     base0E = "c678dd";
     base0F = "be5046";
   };
+  nixify.colorScheme.ghosttyTheme = "Atom One Dark";
 }

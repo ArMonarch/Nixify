@@ -1,6 +1,6 @@
 # Dracula by clach04 (https://github.com/clach04) (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "282a36";
     base01 = "21222c";
     base02 = "44475a";
@@ -18,4 +18,5 @@
     base0E = "ff79c6";
     base0F = "993333";
   };
+  nixify.colorScheme.ghosttyTheme = "Dracula";
 }

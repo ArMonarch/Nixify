@@ -1,6 +1,6 @@
 # Catppuccin Mocha by https://github.com/catppuccin/catppuccin (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "1e1e2e";
     base01 = "181825";
     base02 = "313244";
@@ -18,4 +18,5 @@
     base0E = "cba6f7";
     base0F = "f2cdcd";
   };
+  nixify.colorScheme.ghosttyTheme = "Catppuccin Mocha";
 }

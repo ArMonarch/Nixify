@@ -1,6 +1,6 @@
 # Kanagawa by Tommaso Laurenzi (https://github.com/rebelot) (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "1f1f28";
     base01 = "16161d";
     base02 = "223249";
@@ -18,4 +18,5 @@
     base0E = "957fb8";
     base0F = "d27e99";
   };
+  nixify.colorScheme.ghosttyTheme = "Kanagawa Wave";
 }

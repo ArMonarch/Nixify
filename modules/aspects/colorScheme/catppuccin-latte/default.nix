@@ -1,6 +1,6 @@
 # Catppuccin Latte by https://github.com/catppuccin/catppuccin (light), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "eff1f5";
     base01 = "e6e9ef";
     base02 = "ccd0da";
@@ -18,4 +18,5 @@
     base0E = "8839ef";
     base0F = "dd7878";
   };
+  nixify.colorScheme.ghosttyTheme = "Catppuccin Latte";
 }

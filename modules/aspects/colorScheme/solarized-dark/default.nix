@@ -1,6 +1,6 @@
 # Solarized Dark by Ethan Schoonover (modified by aramisgithub) (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "002b36";
     base01 = "073642";
     base02 = "586e75";
@@ -18,4 +18,5 @@
     base0E = "6c71c4";
     base0F = "d33682";
   };
+  nixify.colorScheme.ghosttyTheme = "iTerm2 Solarized Dark";
 }

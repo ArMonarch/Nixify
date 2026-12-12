@@ -1,6 +1,6 @@
 # Tokyo Night Moon by Ólafur Bjarki Bogason (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "222436";
     base01 = "1e2030";
     base02 = "2d3f76";
@@ -18,4 +18,5 @@
     base0E = "fca7ea";
     base0F = "c53b53";
   };
+  nixify.colorScheme.ghosttyTheme = "TokyoNight Moon";
 }

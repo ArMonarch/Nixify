@@ -1,6 +1,6 @@
 # Tokyo Night Light by Michaël Ball (light), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "d5d6db";
     base01 = "cbccd1";
     base02 = "dfe0e5";
@@ -18,4 +18,5 @@
     base0E = "5a4a78";
     base0F = "8c4351";
   };
+  # no Ghostty theme matches this scheme; the ghostty target leaves Ghostty's theme as it is
 }

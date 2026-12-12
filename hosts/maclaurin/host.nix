@@ -19,6 +19,15 @@
   # The VM sits behind Fusion's NAT, reachable only from the Mac.
   networking.firewall.enable = false;
 
+  # what the colorScheme themes; each target is off until enabled here
+  nixify.colorScheme.targets = {
+    console.enable = true;
+    btop.enable = true;
+    fish.enable = true;
+    ghostty.enable = true;
+    hyprland.enable = true;
+  };
+
   # `make vm/deploy` runs these two over ssh with no terminal for a password
   # prompt; every other sudo still asks.
   security.sudo.extraRules = [

@@ -183,7 +183,9 @@ dconf read /org/gnome/desktop/interface/color-scheme
 The equivalent with `gsettings` (`nix shell nixpkgs#glib`, needs `gsettings-desktop-schemas`):
 `gsettings set org.gnome.desktop.interface color-scheme prefer-dark`.
 
-ghostty, btop and niri use the host's Nixify `colorScheme` instead.
+The console, btop, fish, Ghostty and Hyprland follow the host's Nixify `colorScheme` instead: a host
+imports a `colorScheme/<name>` aspect for the palette and turns on what to theme in its `host.nix`,
+for example `nixify.colorScheme.targets.ghostty.enable = true;`. Every target is off until enabled.
 
 ## Dependencies
 

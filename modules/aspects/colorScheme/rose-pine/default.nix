@@ -1,6 +1,6 @@
 # Rosé Pine by Emilia Dunfelt <edun@dunfelt.se> (dark), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "191724";
     base01 = "1f1d2e";
     base02 = "26233a";
@@ -18,4 +18,5 @@
     base0E = "f6c177";
     base0F = "524f67";
   };
+  nixify.colorScheme.ghosttyTheme = "Rose Pine";
 }

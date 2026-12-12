@@ -1,6 +1,6 @@
 # Gruvbox light, medium by Dawid Kurek (dawikur@gmail.com), morhetz (https://github.com/morhetz/gruvbox) (light), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "fbf1c7";
     base01 = "ebdbb2";
     base02 = "d5c4a1";
@@ -18,4 +18,5 @@
     base0E = "8f3f71";
     base0F = "d65d0e";
   };
+  nixify.colorScheme.ghosttyTheme = "Gruvbox Light";
 }

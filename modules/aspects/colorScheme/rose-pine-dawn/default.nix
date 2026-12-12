@@ -1,6 +1,6 @@
 # Rosé Pine Dawn by Emilia Dunfelt <edun@dunfelt.se> (light), from tinted-theming/schemes
 {
-  colorScheme = {
+  nixify.colorScheme.palette = {
     base00 = "faf4ed";
     base01 = "fffaf3";
     base02 = "f2e9de";
@@ -18,4 +18,5 @@
     base0E = "ea9d34";
     base0F = "cecacd";
   };
+  nixify.colorScheme.ghosttyTheme = "Rose Pine Dawn";
 }

@@ -9,6 +9,15 @@
 
   networking.firewall.enable = true;
 
+  # what the colorScheme themes; each target is off until enabled here
+  nixify.colorScheme.targets = {
+    console.enable = true;
+    btop.enable = true;
+    fish.enable = true;
+    ghostty.enable = true;
+    hyprland.enable = true;
+  };
+
   nixify.aspect.programs.ghostty.font = "jetbrains";
 
   # No NixOS default font set (on by default with niri); aspects add the fonts.
