@@ -10,60 +10,66 @@ local primary_monitor = "eDP-1"
 -- every monitor, whatever its connector name: native mode, no scaling
 -- Reference: https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
-  output = "",
-  mode = "preferred",
-  position = "auto",
-  scale = 1,
+	output = "",
+	mode = "preferred",
+	position = "auto",
+	scale = 1,
 })
 
 hl.config({
-  general = {
-    layout = "scrolling",
-    gaps_in = 3,
-    gaps_out = 1,
-    border_size = 1,
-    col = {
-      active_border = { colors = { "rgb(80c8ff)", "rgb(c7ff7f)" }, angle = 45 },
-      inactive_border = { colors = { "rgb(505050)", "rgb(808080)" }, angle = 45 },
-    },
-    resize_on_border = true,
-  },
+	general = {
+		layout = "scrolling",
+		gaps_in = 3,
+		gaps_out = 1,
+		border_size = 1,
+		col = {
+			active_border = { colors = { "rgb(80c8ff)", "rgb(c7ff7f)" }, angle = 45 },
+			inactive_border = { colors = { "rgb(505050)", "rgb(808080)" }, angle = 45 },
+		},
+		resize_on_border = true,
+	},
 
-  decoration = {
-    rounding = 5,
-    shadow = { enabled = false },
-    blur = { enabled = false },
-  },
+	decoration = {
+		rounding = 5,
+		shadow = { enabled = false },
+		blur = { enabled = false },
+	},
 
-  animations = { enabled = true },
+	animations = { enabled = true },
 
-  -- niri's default-column-width and preset-column-widths (Mod+R cycles them)
-  scrolling = {
-    column_width = 0.8,
-    explicit_column_widths = "0.5, 0.8",
-    fullscreen_on_one_column = false,
-    wrap_focus = false,
-    wrap_swapcol = false,
-  },
+	-- niri's default-column-width and preset-column-widths (Mod+R cycles them)
+	scrolling = {
+		column_width = 0.8,
+		explicit_column_widths = "0.5, 0.8",
+		fullscreen_on_one_column = false,
+		wrap_focus = false,
+		wrap_swapcol = false,
+	},
 
-  misc = {
-    force_default_wallpaper = 0,
-    disable_hyprland_logo = true,
-  },
+	misc = {
+		force_default_wallpaper = 0,
+		disable_hyprland_logo = true,
+	},
 
-  input = {
-    numlock_by_default = true,
-    kb_options = "compose:ralt",
-    -- click to focus, like niri; hovering only routes the pointer
-    follow_mouse = 2,
-    touchpad = { natural_scroll = true },
-  },
+	input = {
+		numlock_by_default = true,
+		kb_options = "compose:ralt",
+		-- click to focus, like niri; hovering only routes the pointer
+		follow_mouse = 2,
+		touchpad = { natural_scroll = true },
+	},
 
-  -- start the cursor on the primary monitor, once at login; later hotplugs leave
-  -- it alone. A host without it (the VM) just keeps the first monitor.
-  cursor = { default_monitor = primary_monitor },
-  opengl = { nvidia_anti_flicker = true },
+	-- start the cursor on the primary monitor, once at login; later hotplugs leave
+	-- it alone. A host without it (the VM) just keeps the first monitor.
+	-- no_warps: keyboard focus changes leave the cursor where it is, like niri
+	cursor = { default_monitor = primary_monitor, no_warps = true },
+	opengl = { nvidia_anti_flicker = true },
 })
+
+local has_palette, palette = pcall(require, "colorscheme")
+if has_palette and hl.get_config("plugin.isle.base00") ~= nil then
+	hl.config({ plugin = { isle = palette } })
+end
 
 -------------------------------------------------------------------------------
 --- ANIMATIONS
@@ -91,14 +97,14 @@ hl.bind("ALT + Space", hl.dsp.exec_cmd("vicinae toggle"))
 
 -- volume, media and brightness
 hl.bind(
-  "XF86AudioRaiseVolume",
-  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"),
-  { locked = true, repeating = true }
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"),
+	{ locked = true, repeating = true }
 )
 hl.bind(
-  "XF86AudioLowerVolume",
-  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"),
-  { locked = true, repeating = true }
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"),
+	{ locked = true, repeating = true }
 )
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
@@ -107,14 +113,14 @@ hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl stop"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind(
-  "XF86MonBrightnessUp",
-  hl.dsp.exec_cmd("brightnessctl --class=backlight set +10%"),
-  { locked = true, repeating = true }
+	"XF86MonBrightnessUp",
+	hl.dsp.exec_cmd("brightnessctl --class=backlight set +10%"),
+	{ locked = true, repeating = true }
 )
 hl.bind(
-  "XF86MonBrightnessDown",
-  hl.dsp.exec_cmd("brightnessctl --class=backlight set 10%-"),
-  { locked = true, repeating = true }
+	"XF86MonBrightnessDown",
+	hl.dsp.exec_cmd("brightnessctl --class=backlight set 10%-"),
+	{ locked = true, repeating = true }
 )
 
 hl.bind(mod .. " + Q", window.close())
@@ -123,7 +129,7 @@ hl.bind(mod .. " + Q", window.close())
 hl.bind(mod .. " + U", hl.dsp.focus({ workspace = "r-1" }))
 hl.bind(mod .. " + I", hl.dsp.focus({ workspace = "r+1" }))
 for i = 1, 9 do
-  hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }))
+	hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }))
 end
 
 -- mouse wheel: vertical walks workspaces, horizontal walks columns
@@ -160,41 +166,41 @@ hl.bind("CTRL + SHIFT + Escape", hl.dsp.dpms({ action = "toggle" }))
 -------------------------------------------------------------------------------
 
 local focus_window_or_workspace_up = function()
-  local w = hl.get_active_window()
-  local l = w and not w.floating and w.layout
-  if type(l) == "table" and l.name == "scrolling" and l.index_in_column > 0 then
-    hl.dispatch(layout("focus u"))
-  else
-    hl.dispatch(hl.dsp.focus({ workspace = "r-1" }))
-  end
+	local w = hl.get_active_window()
+	local l = w and not w.floating and w.layout
+	if type(l) == "table" and l.name == "scrolling" and l.index_in_column > 0 then
+		hl.dispatch(layout("focus u"))
+	else
+		hl.dispatch(hl.dsp.focus({ workspace = "r-1" }))
+	end
 end
 local focus_window_or_workspace_down = function()
-  local w = hl.get_active_window()
-  local l = w and not w.floating and w.layout
-  if type(l) == "table" and l.name == "scrolling" and l.index_in_column < #l.column.windows - 1 then
-    hl.dispatch(layout("focus d"))
-  else
-    hl.dispatch(hl.dsp.focus({ workspace = "r+1" }))
-  end
+	local w = hl.get_active_window()
+	local l = w and not w.floating and w.layout
+	if type(l) == "table" and l.name == "scrolling" and l.index_in_column < #l.column.windows - 1 then
+		hl.dispatch(layout("focus d"))
+	else
+		hl.dispatch(hl.dsp.focus({ workspace = "r+1" }))
+	end
 end
 
 local move_window_up_to_workspace_up = function()
-  local w = hl.get_active_window()
-  local l = w and not w.floating and w.layout
-  if type(l) == "table" and l.name == "scrolling" and l.index_in_column > 0 then
-    hl.dispatch(window.move({ direction = "up" }))
-  else
-    hl.dispatch(window.move({ workspace = "r-1" }))
-  end
+	local w = hl.get_active_window()
+	local l = w and not w.floating and w.layout
+	if type(l) == "table" and l.name == "scrolling" and l.index_in_column > 0 then
+		hl.dispatch(window.move({ direction = "up" }))
+	else
+		hl.dispatch(window.move({ workspace = "r-1" }))
+	end
 end
 local move_window_down_to_workspace_down = function()
-  local w = hl.get_active_window()
-  local l = w and not w.floating and w.layout
-  if type(l) == "table" and l.name == "scrolling" and l.index_in_column < #l.column.windows - 1 then
-    hl.dispatch(window.move({ direction = "down" }))
-  else
-    hl.dispatch(window.move({ workspace = "r+1" }))
-  end
+	local w = hl.get_active_window()
+	local l = w and not w.floating and w.layout
+	if type(l) == "table" and l.name == "scrolling" and l.index_in_column < #l.column.windows - 1 then
+		hl.dispatch(window.move({ direction = "down" }))
+	else
+		hl.dispatch(window.move({ workspace = "r+1" }))
+	end
 end
 
 -- focus: columns left/right, windows within the column up/down
@@ -234,74 +240,94 @@ local floating_workspaces = {}
 -- Load the file on hyrpland into to an lua table
 local initial_file = io.open(FLOATING_WORKSPACES_FILE, "r")
 if initial_file then
-  for line in initial_file:lines() do
-    local id = tonumber(line)
-    if id then floating_workspaces[id] = true end
-  end
-  initial_file:close()
+	for line in initial_file:lines() do
+		local id = tonumber(line)
+		if id then
+			floating_workspaces[id] = true
+		end
+	end
+	initial_file:close()
 end
 
 local floating_workspaces_save = function()
-  os.execute("mkdir -p '" .. FLOATING_WORKSPACES_DIRECTORY .. "'")
-  local file = io.open(FLOATING_WORKSPACES_FILE, "w")
-  if not file then return end
-  for id in pairs(floating_workspaces) do file:write(id, "\n") end
-  file:close()
+	os.execute("mkdir -p '" .. FLOATING_WORKSPACES_DIRECTORY .. "'")
+	local file = io.open(FLOATING_WORKSPACES_FILE, "w")
+	if not file then
+		return
+	end
+	for id in pairs(floating_workspaces) do
+		file:write(id, "\n")
+	end
+	file:close()
 end
 
 -- "toggle" only when the state differs: float's action values are not validated
 local window_set_floating = function(target)
-  if not target.floating then
-    hl.dispatch(window.float({ action = "toggle", window = target }))
-  end
+	if not target.floating then
+		hl.dispatch(window.float({ action = "toggle", window = target }))
+	end
 end
 local window_unset_floating = function(target)
-  if target.floating then
-    hl.dispatch(window.float({ action = "toggle", window = target }))
-  end
+	if target.floating then
+		hl.dispatch(window.float({ action = "toggle", window = target }))
+	end
 end
 
 -- Global, so scripts and the shell can call it over IPC:
 --   hyprctl eval 'WorkspaceToggleFloating()'   -- active workspace
 --   hyprctl eval 'WorkspaceToggleFloating(3)'  -- workspace 3
 function WorkspaceToggleFloating(id)
-  local workspace
-  if id then workspace = hl.get_workspace(id) else workspace = hl.get_active_workspace() end
-  if not workspace or workspace.special then return end
+	local workspace
+	if id then
+		workspace = hl.get_workspace(id)
+	else
+		workspace = hl.get_active_workspace()
+	end
+	if not workspace or workspace.special then
+		return
+	end
 
-  -- if workspace is in floating_workspaces[id] then the workspace is floating
-  -- should_float is compliment of floating_workspaces[id]
-  local should_float = not floating_workspaces[workspace.id]
-  floating_workspaces[workspace.id] = should_float or nil
-  for _, it in ipairs(hl.get_workspace_windows(workspace)) do
-    if should_float then window_set_floating(it) else window_unset_floating(it) end
-  end
-  floating_workspaces_save()
+	-- if workspace is in floating_workspaces[id] then the workspace is floating
+	-- should_float is compliment of floating_workspaces[id]
+	local should_float = not floating_workspaces[workspace.id]
+	floating_workspaces[workspace.id] = should_float or nil
+	for _, it in ipairs(hl.get_workspace_windows(workspace)) do
+		if should_float then
+			window_set_floating(it)
+		else
+			window_unset_floating(it)
+		end
+	end
+	floating_workspaces_save()
 
-  -- tells the shell to redraw the workspace's square/circle icon
-  hl.dispatch(hl.dsp.event("workspace_layout>>" .. workspace.id .. "," .. (should_float and "floating" or "scrolling")))
+	-- tells the shell to redraw the workspace's square/circle icon
+	hl.dispatch(
+		hl.dsp.event("workspace_layout>>" .. workspace.id .. "," .. (should_float and "floating" or "scrolling"))
+	)
 end
 
 -- windows opened on a floating workspace float
 hl.on("window.open", function(new_window)
-  if new_window and new_window.workspace and floating_workspaces[new_window.workspace.id] then
-    window_set_floating(new_window)
-  end
+	if new_window and new_window.workspace and floating_workspaces[new_window.workspace.id] then
+		window_set_floating(new_window)
+	end
 end)
 
 -- windows moved into a floating workspace float; moved out, they stay as they are
 hl.on("window.move_to_workspace", function(moved_window)
-  if moved_window and moved_window.workspace and floating_workspaces[moved_window.workspace.id] then
-    window_set_floating(moved_window)
-  end
+	if moved_window and moved_window.workspace and floating_workspaces[moved_window.workspace.id] then
+		window_set_floating(moved_window)
+	end
 end)
 
 -- A removed workspace's id can come back as a new workspace: that one starts
 -- scrolling. The removed workspace arrives expired, so its id can't be read:
 -- drop every saved id that no longer has a workspace instead, and resync the file.
 hl.on("workspace.removed", function()
-  for id in pairs(floating_workspaces) do
-    if not hl.get_workspace(id) then floating_workspaces[id] = nil end
-  end
-  floating_workspaces_save()
+	for id in pairs(floating_workspaces) do
+		if not hl.get_workspace(id) then
+			floating_workspaces[id] = nil
+		end
+	end
+	floating_workspaces_save()
 end)
