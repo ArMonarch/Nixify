@@ -89,6 +89,19 @@ hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.5, bezier = "easeO
 hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "easeOutQuint", style = "slidevert" })
 
 -------------------------------------------------------------------------------
+--- WINDOW RULES
+-------------------------------------------------------------------------------
+
+-- A floating window's size on close is kept for the next window of the same
+-- app, keyed on class and title: used when it opens floating, or is floated from
+-- tiled before its title changes. In memory, so a Hyprland restart forgets it.
+hl.window_rule({
+	name = "remember-float-size",
+	match = { class = ".*" },
+	persistent_size = true,
+})
+
+-------------------------------------------------------------------------------
 --- KEYBINDINGS
 -------------------------------------------------------------------------------
 
