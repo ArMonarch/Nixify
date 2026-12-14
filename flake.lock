@@ -543,11 +543,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797244558,
-        "narHash": "sha256-r8MpaBwVvf+2Ma11XLmI0Zk3TebsvyaVGmNxF+SN8zE=",
+        "lastModified": 1797246280,
+        "narHash": "sha256-cX8Eo4bStvO1gV2kUDzGo1f/oKdrbWBshHupX7L76xk=",
         "owner": "ArMonarch",
         "repo": "Isle",
-        "rev": "735e5480b87a73095387f6785786fe28f98bfc80",
+        "rev": "2447ecf52705a44ad3c127a8665da36c2eb13045",
         "type": "github"
       },
       "original": {

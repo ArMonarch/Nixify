@@ -86,8 +86,8 @@ in {
           window-inherit-working-directory = true;
 
           # window property
-          window-width = 128;
-          window-height = 32;
+          window-width = 132;
+          window-height = 38;
           window-decoration = "none";
           window-theme = "system";
 
