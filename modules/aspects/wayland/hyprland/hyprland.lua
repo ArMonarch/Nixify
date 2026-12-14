@@ -1,4 +1,4 @@
--- Minimal Hyprland 0.57 config: scrolling layout, quick animations, no blur, shadows or plugins.
+-- Minimal Hyprland 0.57 config: scrolling layout, quick animations, no blur or shadows, Islé title bars.
 -- API reference: example/hyprland.lua in the Hyprland source.
 
 hl.env("XCURSOR_THEME", "BreezeX-RosePine-Linux", true)
@@ -66,6 +66,11 @@ hl.config({
 	cursor = { default_monitor = primary_monitor, no_warps = true },
 	opengl = { nvidia_anti_flicker = true },
 })
+
+-- Islé, from the Nix store path in ~/.config/hypr/plugins.lua. Hyprland loads
+-- plugins after this file runs, then runs it again, so plugin.isle.* below
+-- exists only on that second pass.
+hl.plugin.load(require("plugins").isle)
 
 local has_palette, palette = pcall(require, "colorscheme")
 if has_palette and hl.get_config("plugin.isle.base00") ~= nil then

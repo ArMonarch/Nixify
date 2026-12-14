@@ -64,6 +64,15 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    # Islé: a Hyprland plugin for a floating, island-style title bar
+    isle = {
+      url = "github:ArMonarch/Isle";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.hyprland.follows = "hyprland";
+      inputs.systems.follows = "systems";
+      inputs.flake-parts.follows = "flake-parts";
+    };
+
     # raddebugger src
     raddebugger = {
       url = "github:EpicGamesExt/raddebugger/cd41ba199bbe091d348a9b2be5a3528cb8acbff0";

@@ -527,6 +527,35 @@
         "type": "github"
       }
     },
+    "isle": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "hyprland": [
+          "hyprland"
+        ],
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797244558,
+        "narHash": "sha256-r8MpaBwVvf+2Ma11XLmI0Zk3TebsvyaVGmNxF+SN8zE=",
+        "owner": "ArMonarch",
+        "repo": "Isle",
+        "rev": "735e5480b87a73095387f6785786fe28f98bfc80",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ArMonarch",
+        "repo": "Isle",
+        "type": "github"
+      }
+    },
     "lib-aggregate": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -712,6 +741,7 @@
         "flake-parts": "flake-parts",
         "hjem": "hjem",
         "hyprland": "hyprland",
+        "isle": "isle",
         "nixfetch": "nixfetch",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
