@@ -4,10 +4,10 @@
   ...
 }:
 let
-  # Mac <-> Fusion <-> vmware-user (an X client) <-> X clipboard <-> these
-  # bridges <-> Wayland clipboard. xwayland-satellite alone only syncs the two
-  # while an X window has keyboard focus, and vmware-user never has one;
-  # wl-clipboard uses data-control, which niri allows without focus.
+  # Mac <-> UTM (SPICE) <-> spice-vdagent (an X client) <-> X clipboard <->
+  # these bridges <-> Wayland clipboard. Xwayland only syncs the two while an
+  # X window has keyboard focus, and spice-vdagent never has one;
+  # wl-clipboard uses data-control, which Hyprland allows without focus.
   # Text only. Each side compares before writing, so the two never loop.
   xToWayland = pkgs.writeShellApplication {
     name = "clipboard-x-to-wayland";
@@ -48,15 +48,16 @@ let
   };
 in
 {
-  # The agent only autostarts in X sessions. Under niri it runs against
-  # xwayland-satellite's DISPLAY, which niri exports to user services.
-  systemd.user.services.vmware-user = {
-    description = "VMware user agent (host clipboard, drag and drop)";
+  # The agent only autostarts in X sessions. Under Hyprland it runs against
+  # Xwayland's DISPLAY, which the uwsm session exports to user services. It
+  # talks to spice-vdagentd (host.nix), which owns the virtio serial port.
+  systemd.user.services.spice-vdagent = {
+    description = "SPICE user agent (host clipboard)";
     wantedBy = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
     serviceConfig = {
-      ExecStart = "/run/wrappers/bin/vmware-user-suid-wrapper";
+      ExecStart = "${pkgs.spice-vdagent}/bin/spice-vdagent -x"; # -x: stay in the foreground
       Restart = "always";
       RestartSec = 2;
     };

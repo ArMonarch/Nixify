@@ -1,7 +1,7 @@
 { username, ... }: {
-  # A VMware Fusion guest on an Apple Silicon Mac (mitchellh/nixos-config
+  # A UTM guest (QEMU backend) on an Apple Silicon Mac (mitchellh/nixos-config
   # style), switched from macOS with the Makefile at the repo root; see
-  # `make help`.
+  # `make help`. UTM itself comes from Homebrew: `brew install --cask utm`.
   imports = [
     ./clipboard.nix # Mac <-> VM copy and paste
     ./fs.nix
@@ -9,14 +9,13 @@
     ./user.nix # includes the hjem home setup
   ];
 
-  # open-vm-tools: time sync, clean shutdown, guest info. Not headless (the
-  # default without X11), so the clipboard agent and its vmblock mount exist.
-  virtualisation.vmware.guest = {
-    enable = true;
-    headless = false;
-  };
+  # SPICE guest daemon: the host side of the clipboard agent in clipboard.nix.
+  services.spice-vdagentd.enable = true;
 
-  # The VM sits behind Fusion's NAT, reachable only from the Mac.
+  # QEMU guest agent: clean shutdown, guest info, fs freeze for snapshots.
+  services.qemuGuest.enable = true;
+
+  # The VM sits behind UTM's shared (NAT) network, reachable only from the Mac.
   networking.firewall.enable = false;
 
   # what the colorScheme themes; each target is off until enabled here

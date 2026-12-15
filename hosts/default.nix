@@ -138,7 +138,7 @@ in
       };
     };
 
-    # VMware Fusion guest on the Mac. Minimal for now; grow it toward seiren.
+    # UTM (QEMU backend) guest on the Mac. Minimal for now; grow it toward seiren.
     maclaurin = mkNixosSystem {
       hostname = "maclaurin";
       username = "frenzfries";
@@ -148,7 +148,7 @@ in
           "boot-loader/systemd-boot"
           "colorScheme/rose-pine"
           "displayManager/greetd/tuigreet-hyprland"
-          "gpu/vmware"
+          "gpu/virtio"
           "input/mac-shortcuts"
           "programs/essentials"
           "programs/fish"

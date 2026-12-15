@@ -33,7 +33,7 @@ Aspects are self-contained, composable configuration modules. Each aspect config
 | cpu | `intel` |
 | desktopManager | `gnome`, `plasma`, `plasma/karousel` |
 | displayManager | `gdm`, `sddm`, `plasma-login-manager`, `greetd/tuigreet-niri` |
-| gpu | `intel`, `intel-nvidia`, `nvidia`, `vmware` |
+| gpu | `intel`, `intel-nvidia`, `nvidia`, `virtio` |
 | input | `mac-shortcuts` |
 | kernel | `latest`, `zen` |
 | localization | default |
@@ -141,13 +141,16 @@ sudo nixos-rebuild test --flake .#<hostname>
 ## NixOS VM on macOS (`maclaurin`)
 
 Following [mitchellh/nixos-config](https://github.com/mitchellh/nixos-config): macOS stays the
-host, and the seiren desktop (niri, rose-pine, zed, ghostty, fish) runs as a VMware Fusion
-guest that the repo `Makefile` drives over ssh.
+host, and a Hyprland desktop (rose-pine, ghostty, fish) runs as a UTM guest that the repo
+`Makefile` drives over ssh. UTM's QEMU backend, unlike Apple Virtualization, gives Linux guests
+3D acceleration (virgl, translated to Metal), which Hyprland needs.
 
-1. In VMware Fusion, create a VM from the NixOS **aarch64** ISO ("Other Linux 6.x kernel 64-bit
-   Arm", 4+ cores, 8+ GB RAM, 100+ GB disk, *Display → Accelerate 3D Graphics* on, NAT network)
-   and install NixOS by hand. `hosts/maclaurin/fs.nix` mounts by label: root `mkfs.ext4 -L NixOS`,
-   EFI `mkfs.fat -F 32 -n Boot`. Swap is a 4 GiB swapfile, so no swap partition.
+1. Install UTM with Homebrew (`brew install --cask utm`; it ships its own QEMU). Create a VM:
+   *Virtualize* → *Linux*, **QEMU backend** (leave *Use Apple Virtualization* off), the NixOS
+   **aarch64** ISO, 4+ cores, 8+ GB RAM, 100+ GB disk, *Shared Network*. Before first boot, in the
+   VM's settings set *Display* → `virtio-gpu-gl-pci` (**GPU Supported**). Install NixOS by hand.
+   `hosts/maclaurin/fs.nix` mounts by label: root `mkfs.ext4 -L NixOS`, EFI
+   `mkfs.fat -F 32 -n Boot`. Swap is a 4 GiB swapfile, so no swap partition.
 2. First switch, inside the VM (flakes aren't on yet in a fresh install):
    ```bash
    nix-shell -p git --run "git clone https://github.com/ArMonarch/Nixify.git ~/Nixify"

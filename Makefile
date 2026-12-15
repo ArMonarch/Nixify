@@ -1,5 +1,6 @@
 # Connectivity info for the VM.
-NIXADDR ?= 172.16.67.128
+# NIXADDR: UTM shared network, usually 192.168.64.x; `ip a` in the VM.
+NIXADDR ?= 192.168.64.6
 NIXPORT ?= 22
 NIXUSER ?= frenzfries
 NIXNAME ?= maclaurin
