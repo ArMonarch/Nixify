@@ -67,13 +67,52 @@ hl.config({
 	opengl = { nvidia_anti_flicker = true },
 })
 
--- Islé, from the Nix store path in ~/.config/hypr/plugins.lua. Hyprland loads
--- plugins after this file runs, then runs it again, so plugin.isle.* below
--- exists only on that second pass.
-hl.plugin.load(require("plugins").isle)
+-------------------------------------------------------------------------------
+--- PLUGINS
+-------------------------------------------------------------------------------
+
+-- True when plugins is a table and every entry in it (name -> .so path) is
+-- a path to a file that exists and can be read.
+local function verify_plugins(plugins)
+	if type(plugins) ~= "table" then
+		return false
+	end
+	for _, path in pairs(plugins) do
+		if type(path) ~= "string" then
+			return false
+		end
+		local file = io.open(path, "rb")
+		if file == nil then
+			return false
+		end
+		file:close()
+	end
+	return true
+end
+
+local has_plugins, plugins = pcall(require, "plugins")
+if has_plugins and verify_plugins(plugins) then
+	for _, path in pairs(plugins) do
+		hl.plugin.load(path)
+	end
+end
+
+-- True when palette is a table with all sixteen base16 colors, base00 to
+-- base0F, each a string (colorscheme.lua writes them as "0xAARRGGBB").
+local function verify_palette(palette)
+	if type(palette) ~= "table" then
+		return false
+	end
+	for i = 0, 15 do
+		if type(palette[string.format("base%02X", i)]) ~= "string" then
+			return false
+		end
+	end
+	return true
+end
 
 local has_palette, palette = pcall(require, "colorscheme")
-if has_palette and hl.get_config("plugin.isle.base00") ~= nil then
+if has_palette and verify_palette(palette) then
 	hl.config({ plugin = { isle = palette } })
 end
 
