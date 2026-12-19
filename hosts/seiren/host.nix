@@ -1,4 +1,4 @@
-{ ... }: {
+{...}: {
   # fs, hardware and user are compulsory per host; every other setting here
   # is a host-specific tweak on an aspect's defaults.
   imports = [
@@ -13,7 +13,7 @@
   nixify.colorScheme.targets = {
     console.enable = true;
     btop.enable = true;
-    fish.enable = true;
+    fish.enable = false;
     ghostty.enable = true;
     hyprland.enable = true;
   };
