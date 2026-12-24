@@ -160,11 +160,15 @@ in {
         # Configure the font family for ghostty
         (lib.modules.mkIf (cfg.font == "jetbrains") {
           font-family = "JetbrainsMono Nerd Font";
+          font-style = "Medium";
+          font-variation = "wght=500";
           font-size = 12.5;
         })
 
         (lib.modules.mkIf (cfg.font == "jetbrains-mono") {
           font-family = "JetbrainsMono Nerd Font Mono";
+          font-style = "Medium";
+          font-variation = "wght=500";
           font-size = 12.5;
         })
 
