@@ -51,9 +51,31 @@ in
       ];
 
       fonts.packages = with pkgs; [
+        noto-fonts # Latin, Devanagari and the other non-CJK scripts
         noto-fonts-cjk-sans
+        noto-fonts-cjk-serif
         noto-fonts-color-emoji
       ];
+
+      # Generic families resolve to Noto. The CJK entry is the JP one, so Han
+      # characters shared between languages take their Japanese forms.
+      fonts.fontconfig.defaultFonts = {
+        sansSerif = [
+          "Noto Sans"
+          "Noto Sans CJK JP"
+          "Noto Sans Devanagari"
+        ];
+        serif = [
+          "Noto Serif"
+          "Noto Serif CJK JP"
+          "Noto Serif Devanagari"
+        ];
+        monospace = [
+          "Noto Sans Mono"
+          "Noto Sans Mono CJK JP"
+        ];
+        emoji = [ "Noto Color Emoji" ];
+      };
 
       environment.sessionVariables = {
         NIXOS_OZONE_WL = "1";
