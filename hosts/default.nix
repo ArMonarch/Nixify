@@ -109,6 +109,7 @@ in
           "programs/fish"
           "programs/firefox"
           "programs/ghostty"
+          "programs/herdr"
           "programs/ladybird"
           "programs/vicinae"
           "programs/nix-ld"
