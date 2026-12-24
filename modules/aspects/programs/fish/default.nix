@@ -1,5 +1,5 @@
 ###################################################
-# Fish shell configuration for NixOS with optional eza and git integrations
+# Fish shell configuration for NixOS with optional eza, fzf and git integrations
 ###################################################
 {
   lib,
@@ -18,19 +18,23 @@ in
         type = lib.types.listOf (
           lib.types.enum [
             "eza"
+            "fzf"
             "git"
           ]
         );
         default = [
           "eza"
+          "fzf"
           "git"
         ];
-        description = "enable integrations of programs `eza | git` for fish";
+        description = "enable integrations of programs `eza | fzf | git` for fish";
       };
     };
   };
 
   config = {
+    programs.fzf.keybindings = builtins.elem "fzf" cfg.integrations;
+
     programs.fish = {
       enable = true;
       package = pkgs.fish;
