@@ -140,6 +140,24 @@ hl.window_rule({
 	persistent_size = true,
 })
 
+hl.window_rule({
+	name = "no-isle-decorations-chrome",
+	match = { class = "^google-chrome$" },
+	tag = "+no-isle-decorations",
+})
+
+hl.window_rule({
+	name = "no-isle-decorations-firefox",
+	match = { class = "^(firefox|firefox-nightly)$" },
+	tag = "+no-isle-decorations",
+})
+
+hl.window_rule({
+	name = "no-isle-decorations-ladybird",
+	match = { class = "^org\\.ladybird\\.Ladybird$" },
+	tag = "+no-isle-decorations",
+})
+
 -------------------------------------------------------------------------------
 --- KEYBINDINGS
 -------------------------------------------------------------------------------
