@@ -9,6 +9,22 @@
 
   networking.firewall.enable = true;
 
+  # sshd for this machine only (Herdr's "add machine" over ssh to localhost):
+  # it listens on loopback and the firewall stays shut, so nothing else reaches it.
+  services.openssh = {
+    listenAddresses = [
+      {
+        addr = "127.0.0.1";
+        port = 22;
+      }
+      {
+        addr = "[::1]";
+        port = 22;
+      }
+    ];
+    openFirewall = false;
+  };
+
   # what the colorScheme themes; each target is off until enabled here
   nixify.colorScheme.targets = {
     console.enable = true;

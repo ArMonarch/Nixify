@@ -122,6 +122,7 @@ in
           "programs/zed"
           "services/bluetooth"
           "services/mpd"
+          "services/openssh"
           "services/pipewire"
           "services/power"
           "security"
