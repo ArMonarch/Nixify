@@ -36,6 +36,10 @@
 
   nixify.aspect.programs.ghostty.font = "jetbrains";
 
+  # seiren is the Deskflow server: Hyprland's portal has InputCapture (what a
+  # server needs) but no RemoteDesktop (what a client needs).
+  nixify.aspect.programs.deskflow.openFirewall = true;
+
   # No NixOS default font set (on by default with niri); aspects add the fonts.
   fonts.enableDefaultPackages = false;
 

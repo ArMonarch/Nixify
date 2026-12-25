@@ -108,6 +108,7 @@ in
           "programs/essentials"
           "programs/fish"
           "programs/firefox"
+          "programs/deskflow"
           "programs/ghostty"
           "programs/herdr"
           "programs/ladybird"
