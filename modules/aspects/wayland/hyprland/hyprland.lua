@@ -158,6 +158,12 @@ hl.window_rule({
 	tag = "+no-isle-decorations",
 })
 
+hl.window_rule({
+	name = "no-isle-decorations-zed",
+	match = { class = "^dev\\.zed\\.Zed$" },
+	tag = "+no-isle-decorations",
+})
+
 -------------------------------------------------------------------------------
 --- KEYBINDINGS
 -------------------------------------------------------------------------------
