@@ -164,6 +164,14 @@ hl.window_rule({
 	tag = "+no-isle-decorations",
 })
 
+-- my own apps, whatever comes after dev.seiren.
+hl.window_rule({
+	name = "float-dev-seiren",
+	match = { class = "^dev\\.seiren\\..*$" },
+	float = true,
+	center = true,
+})
+
 -------------------------------------------------------------------------------
 --- KEYBINDINGS
 -------------------------------------------------------------------------------
