@@ -62,8 +62,9 @@ hl.config({
 
 	-- start the cursor on the primary monitor, once at login; later hotplugs leave
 	-- it alone. A host without it (the VM) just keeps the first monitor.
-	-- no_warps: keyboard focus changes leave the cursor where it is, like niri
-	cursor = { default_monitor = primary_monitor, no_warps = true },
+	-- no_warps off: the cursor moves to the window that takes focus;
+	-- workspace switches need their own setting for it
+	cursor = { default_monitor = primary_monitor, no_warps = false, warp_on_change_workspace = 1 },
 	opengl = { nvidia_anti_flicker = true },
 })
 
