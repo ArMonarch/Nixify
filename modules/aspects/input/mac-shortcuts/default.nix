@@ -27,6 +27,13 @@ let
   # own commands (Super+Z pauses the display), so those still go to Android.
   scrcpy = "scrcpy";
 
+  browsers = [
+    "google-chrome"
+    "firefox"
+    "firefox-nightly"
+    "org.ladybird.Ladybird"
+  ];
+
   # exact_match stops Super+Shift/Ctrl combos (compositor binds) from being eaten.
   settings = (pkgs.formats.yaml { }).generate "xremap.yaml" {
     keymap = [
@@ -55,6 +62,16 @@ let
           "Super-Shift-z" = "C-Shift-z";
           # Ctrl+Y is not redo everywhere on Linux; Ctrl+Shift+Z is.
           "Super-y" = "C-Shift-z";
+        };
+      }
+      {
+        # Takes Super+R from the compositor (column width) while one has focus.
+        name = "browsers: reload and hard reload";
+        application.only = browsers;
+        exact_match = true;
+        remap = {
+          "Super-r" = "C-r";
+          "Super-Shift-r" = "C-Shift-r";
         };
       }
     ];
