@@ -111,6 +111,7 @@ in
           "programs/ghostty"
           "programs/herdr"
           "programs/ladybird"
+          "programs/protonvpn"
           "programs/vicinae"
           "programs/nix-ld"
           "programs/nixfetch"
