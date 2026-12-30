@@ -58,16 +58,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # hyprland build flake
-    hyprland = {
-      url = "github:hyprwm/Hyprland/v0.57.2";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    # hyprland build flake. Intentionally does NOT follow our nixpkgs: that
+    # changes the build's hash, so hyprland.cachix.org never has it and
+    # Hyprland compiles locally.
+    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
 
     # Islé: a Hyprland plugin for a floating, island-style title bar
     isle = {
       url = "github:ArMonarch/Isle";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      # the same compiler and libraries as the Hyprland that loads it
+      inputs.nixpkgs.follows = "hyprland/nixpkgs";
       inputs.hyprland.follows = "hyprland";
       inputs.systems.follows = "systems";
       inputs.flake-parts.follows = "flake-parts";
